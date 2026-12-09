@@ -1,16 +1,15 @@
 # Portfolio uploads — photo, résumé and certificates
 
-The portfolio source now includes **styled placeholders** for a portrait, résumé and verified credentials. No personal image, PDF résumé or certificate has been uploaded or published yet.
+The public portfolio now contains a **cropped copy of the supplied portrait** and accurate descriptions of **three uploaded certificates**, with the Coursera links printed on those documents. The original certificate PDFs were *not* uploaded to the public repository. A résumé PDF has **not yet been provided**.
 
-## 1. Profile photograph
+## 1. Profile photograph — added
 
-**Recommended file:** `docs/assets/profile-photo.jpg` (or `.png` / `.webp`).
+**Published site asset:** `docs/assets/profile-photo.jpg`.
 
-- Prefer a clear, front-facing portrait with a simple background.
-- A square source of at least 600 × 600 pixels is helpful.
-- Remove unnecessary EXIF/location metadata before making the image public.
-- The current hero uses an initials placeholder (MI), not a fake photograph.
-- After an image is provided, place it in `docs/assets/` and replace the inner initials text of `.portrait-initials` in `docs/index.html` with `<img src="assets/profile-photo.jpg" alt="Portrait of M. Maarij Iqbal" loading="eager" width="48" height="48">`. The CSS already supports images inside this element.
+- A privacy-preserving, optimized square crop of the supplied portrait was created and added to the public portfolio.
+- Original photo metadata is not copied into the optimized image.
+- The `.portrait-initials` image element now displays the real portrait with an accessible text alternative.
+- Review the photo at desktop and mobile sizes before sharing broadly.
 
 ## 2. Résumé PDF
 
@@ -29,21 +28,17 @@ After the PDF is supplied and reviewed, replace the pending badge in the `#resum
 
 Do not add this link until the PDF actually exists.
 
-## 3. Coursera and NDG Linux Essentials certificates
+## 3. Coursera and NDG Linux Essentials — documented
 
-**Suggested location:** `docs/assets/certificates/`.
+The three supplied one-page PDFs were reviewed for the exact course names, issuers, dates and link annotations:
 
-For each certificate, record:
+| Certificate | Issuing organization / platform | Completion date | Official URL printed on certificate |
+| --- | --- | --- | --- |
+| AI For Everyone | DeepLearning.AI / Coursera | June 21, 2025 | https://coursera.org/verify/PMPDWAF1VI0P |
+| Prompt Engineering for ChatGPT | Vanderbilt University / Coursera | June 21, 2025 | https://coursera.org/verify/9TAWSCCCEK1R |
+| Linux Essentials | NDG / Cisco Networking Academy | October 11, 2026 | No public URL stated on uploaded document |
 
-| Field | What to use |
-| --- | --- |
-| Certificate name | Exact title shown on the certificate |
-| Issuing organization | Exactly as stated by the credential |
-| Completion / issue date | Date shown on the document |
-| Verification link | Official credential link, if provided |
-| Certificate image or PDF | Share only if it contains no unwanted personal information |
-
-Once you send certificates, update `#certifications` in `docs/index.html` with verified course names and public links or carefully cropped privacy-safe images. **Do not invent titles, dates, credential IDs or verification URLs.** No credential status should be shown as independently verified without checking the source.
+The original certificate PDFs are not in the public repository. The website links to the supplied Coursera verification pages. No claim is made that the Coursera website independently confirmed the credentials during this review.
 
 ## 4. GitHub Pages & safety
 
