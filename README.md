@@ -109,7 +109,7 @@ When the deployed URL opens successfully, add it to LinkedIn's contact info or F
 
 ## Credentials and future updates
 
-The certifications section is reserved for verified **Coursera** and **NDG Linux Essentials** certificate information. Course titles, issuers, dates, and links will only be added after verification.
+The portfolio currently lists the three supplied course certificates with their titles, issuers and completion dates. The Coursera credential URLs are taken from the uploaded certificates. See the résumé generator and public PDF above for the latest internship-focused information; update skills, projects, and credentials when new experience is documented.
 
 ## Credit
 
