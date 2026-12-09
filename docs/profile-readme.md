@@ -2,6 +2,8 @@
 
 <img src="https://raw.githubusercontent.com/L1F24BSCS0236/maarij-iqbal-portfolio/main/docs/assets/profile-banner.svg" alt="M. Maarij Iqbal | Computer Science | AI, cybersecurity and software engineering" width="100%" />
 
+<img src="https://raw.githubusercontent.com/L1F24BSCS0236/maarij-iqbal-portfolio/main/docs/assets/profile-photo.jpg" alt="M. Maarij Iqbal — portrait" width="108" />
+
 ### Building thoughtful software, one project at a time.
 
 **BSCS undergraduate at the University of Central Punjab, Lahore** · **AI & Cybersecurity learner** · **Android and Web Developer**
@@ -82,9 +84,15 @@ Software systems  → testing, backend APIs and reliable data persistence
 
 ## ✦ Certifications
 
-**Coursera certificates and NDG Linux Essentials:** awaiting certificate uploads. Exact course titles, issuers, completion dates and verification links will be shown only after the source documents are reviewed.
+| Certificate | Issuer / platform | Completion date | Credential |
+| --- | --- | --- | --- |
+| **AI For Everyone** | DeepLearning.AI · Coursera | June 21, 2025 | [View on Coursera](https://coursera.org/verify/PMPDWAF1VI0P) |
+| **Prompt Engineering for ChatGPT** | Vanderbilt University · Coursera | June 21, 2025 | [View on Coursera](https://coursera.org/verify/9TAWSCCCEK1R) |
+| **Linux Essentials** | NDG · Cisco Networking Academy | October 11, 2026 | Completion certificate supplied; no public verification URL provided |
 
-**Résumé and portrait:** placeholders are ready in the separate portfolio website. The downloadable résumé and profile photo will be added after files are provided.
+Certificate details are taken from the supplied documents; the Coursera links are printed on those certificates.
+
+**Portrait:** added to the [portfolio website](https://github.com/L1F24BSCS0236/maarij-iqbal-portfolio). **Résumé:** still pending upload.
 
 ## ✦ Get in touch
 
