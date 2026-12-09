@@ -11,6 +11,21 @@ async function checkPage(label, width, height) {
   page.on("pageerror", err => collected.push(label + ": " + err.message));
   await page.goto(base, { waitUntil: "load" });
   assert.match(await page.title(), /Maarij Iqbal/);
+  assert.match(await page.title(), /Maarij Iqbal Portfolio/);
+  const canonicalUrl = "https://maarijiqbal.github.io/maarij-iqbal-portfolio/";
+  assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), canonicalUrl);
+  assert.equal(await page.locator('meta[property="og:url"]').getAttribute("content"), canonicalUrl);
+  assert.match(await page.locator('meta[name="description"]').getAttribute("content"), /maarijiqbal/i);
+  assert.match(await page.locator('meta[name="robots"]').getAttribute("content"), /index/);
+  const schemaText = await page.locator('script[type="application/ld+json"]').textContent();
+  const structuredData = JSON.parse(schemaText);
+  const entries = structuredData["@graph"];
+  assert.equal(entries.find(item => item["@type"] === "WebSite").alternateName, "maarijiqbal portfolio");
+  assert.equal(entries.find(item => item["@type"] === "Person").name, "Muhammad Maarij Iqbal");
+  assert.equal(entries.find(item => item["@type"] === "Person").sameAs[0], "https://github.com/maarijiqbal");
+  const sitemap = await import("node:fs/promises").then(fs => fs.readFile("docs/sitemap.xml", "utf8"));
+  assert.match(sitemap, /https:\/\/maarijiqbal\.github\.io\/maarij-iqbal-portfolio\//);
+  assert.equal((await page.content()).includes("L1F24BSCS0236"), false, "Old GitHub username should not occur in site HTML");
   assert.equal(await page.locator(".project-card:visible").count(), 3);
   assert.equal(await page.locator("h1").count(), 1);
   assert.deepEqual(
