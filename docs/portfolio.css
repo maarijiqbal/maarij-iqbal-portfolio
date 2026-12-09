@@ -356,3 +356,26 @@ strong { color: var(--text); }
   .resume-symbol { width: 39px; height: 39px; flex-basis: 39px; }
   .credential-list .credentials-card { min-height: 0; padding: 20px; }
 }
+
+/* Uploaded portrait and course credential details */
+.portrait-badge { max-width: 270px; padding: 10px 17px 10px 10px; }
+.portrait-initials { width: 68px; height: 68px; flex: 0 0 68px; border-radius: 14px; }
+.portrait-initials img { width: 100%; height: 100%; object-fit: cover; object-position: center 36%; display: block; }
+.portrait-caption { font-size: 10px; }
+.credential-body { min-width: 0; }
+.credential-meta { display: flex; gap: 7px 16px; flex-wrap: wrap; margin: 4px 0 17px; color: var(--quiet); font-size: 11px; line-height: 1.5; font-weight: 680; }
+.credential-meta span { display: inline-flex; align-items: center; gap: 8px; }
+.credential-meta span:first-child::before { content: "•"; color: var(--accent); }
+.credential-link { display: inline-flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 15px; background: var(--accent-dark); border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border)); border-radius: 10px; color: var(--accent); font-size: 12px; font-weight: 800; transition: transform .18s ease, border-color .18s ease; }
+.credential-link:hover { transform: translateY(-2px); border-color: var(--accent); }
+.credential-link span { font-size: 18px; line-height: 1; }
+.credential-id { font-size: 10px !important; line-height: 1.7 !important; color: var(--quiet) !important; overflow-wrap: anywhere; }
+.credential-id code { white-space: normal; overflow-wrap: anywhere; }
+.credential-proof { display: block; font-size: 11px; font-style: italic; line-height: 1.55; color: var(--quiet); }
+.prompt-icon { background: color-mix(in srgb, var(--accent-alt) 12%, var(--surface-raised)); color: var(--accent-alt); }
+@media (max-width: 550px) {
+  .portrait-badge { max-width: 225px; }
+  .portrait-initials { width: 54px; height: 54px; flex: 0 0 54px; border-radius: 11px; }
+  .credential-meta { font-size: 10px; }
+  .credential-link { font-size: 11px; padding: 9px 12px; }
+}
