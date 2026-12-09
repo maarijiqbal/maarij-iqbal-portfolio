@@ -19,6 +19,11 @@ async function checkPage(label, width, height) {
     "Core skills should be visible and accurately labeled"
   );
   assert.equal(await page.locator("#resume").count(), 1, "Résumé section must exist");
+  const resumeLink = page.locator('#resume a[href="assets/maarij-iqbal-resume.pdf"]');
+  assert.equal(await resumeLink.count(), 1, "Downloadable résumé link must exist");
+  assert.equal(await resumeLink.getAttribute("download"), "Muhammad_Maarij_Iqbal_Resume.pdf");
+  const resumeFile = await import("node:fs/promises").then(fs => fs.readFile("docs/assets/maarij-iqbal-resume.pdf"));
+  assert.ok(resumeFile.subarray(0, 5).toString() === "%PDF-", "Download must reference a PDF");
   const portrait = page.locator(".portrait-badge img");
   assert.equal(await portrait.count(), 1, "Uploaded portrait must be displayed");
   assert.equal(await portrait.getAttribute("src"), "assets/profile-photo.jpg");
