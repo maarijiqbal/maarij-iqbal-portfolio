@@ -379,3 +379,23 @@ strong { color: var(--text); }
   .credential-meta { font-size: 10px; }
   .credential-link { font-size: 11px; padding: 9px 12px; }
 }
+
+/* Public downloadable resume */
+.resume-download {
+  display: inline-flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 15px;
+  border-radius: 10px;
+  color: #08251d;
+  background: var(--accent);
+  font-size: 12px;
+  font-weight: 780;
+  text-decoration: none;
+  transition: transform .18s ease, box-shadow .18s ease;
+  box-shadow: 0 9px 24px rgba(83, 211, 173, .12);
+}
+.resume-download:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(83, 211, 173, .20); }
+.resume-download span { font-size: 18px; line-height: 1; }
+.resume-disclaimer { margin: 11px 0 0 !important; font-size: 10px !important; color: var(--quiet) !important; line-height: 1.5 !important; }
