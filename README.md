@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/profile-banner.svg" alt="M. Maarij Iqbal — developer portfolio" width="100%" />
+<a href="https://l1f24bscs0236.github.io/maarij-iqbal-portfolio/"><img src="docs/assets/github-profile-header.gif" alt="Animated profile banner: M. Maarij Iqbal — developer portfolio" width="100%" /></a>
 
 <img src="docs/assets/profile-photo.jpg" alt="M. Maarij Iqbal portrait" width="120" />
 
@@ -10,9 +10,26 @@
 
 ![Portfolio quality checks](https://github.com/L1F24BSCS0236/maarij-iqbal-portfolio/actions/workflows/portfolio-qa.yml/badge.svg)
 
+<p>
+<a href="https://l1f24bscs0236.github.io/maarij-iqbal-portfolio/"><img alt="Open website" src="https://img.shields.io/badge/PORTFOLIO-OPEN%20WEBSITE-18a999?style=for-the-badge&logo=googlechrome&logoColor=white"/></a>
+<a href="docs/assets/maarij-iqbal-resume.pdf"><img alt="View CV" src="https://img.shields.io/badge/CV-VIEW%20PDF-283b59?style=for-the-badge&logo=adobeacrobatreader&logoColor=white"/></a>
+<a href="https://raw.githubusercontent.com/L1F24BSCS0236/maarij-iqbal-portfolio/main/docs/assets/maarij-iqbal-resume.pdf"><img alt="Download CV" src="https://img.shields.io/badge/CV-DOWNLOAD-5267c8?style=for-the-badge&logo=files&logoColor=white"/></a>
+</p>
+<p>
+<a href="https://l1f24bscs0236.github.io/maarij-iqbal-portfolio/#certifications"><img alt="View certificates" src="https://img.shields.io/badge/CERTIFICATES-VIEW%20ALL-7a56ba?style=for-the-badge&logo=awesomelists&logoColor=white"/></a>
+<a href="https://www.linkedin.com/in/maarij-iqbal-6b0426332"><img alt="Go to LinkedIn" src="https://img.shields.io/badge/LINKEDIN-CONNECT-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white"/></a>
+<a href="https://l1f24bscs0236.github.io/maarij-iqbal-portfolio/#projects"><img alt="View projects" src="https://img.shields.io/badge/PROJECTS-EXPLORE-334155?style=for-the-badge&logo=github&logoColor=white"/></a>
+</p>
+
 [View website files](docs/index.html) · [Browse projects](#featured-projects) · [Hosting instructions](docs/PORTFOLIO_SETUP.md)
 
 </div>
+
+## GitHub profile homepage
+
+The [professionally designed profile README](docs/profile-readme.md) is ready to use with this repository's **animated GIF**, photo, portfolio and CV badges, LinkedIn button, credentials and project cards.
+
+To display it at the top of your **main GitHub profile**, create the public repository named exactly `L1F24BSCS0236` and copy `docs/profile-readme.md` to that new repository's root `README.md`. This separate repository is required by GitHub; adding the draft here alone does not change your account's profile homepage.
 
 ## Overview
 
@@ -20,10 +37,9 @@ A custom HTML/CSS/JavaScript portfolio for **M. Maarij Iqbal**, a BS Computer Sc
 
 **Current website source:** [`docs/index.html`](docs/index.html)
 
-**Expected GitHub Pages link, after Pages is activated:**
-`https://l1f24bscs0236.github.io/maarij-iqbal-portfolio/`
+**Portfolio website:** [l1f24bscs0236.github.io/maarij-iqbal-portfolio](https://l1f24bscs0236.github.io/maarij-iqbal-portfolio/)
 
-> The URL above is the expected Pages address, **not a confirmed live deployment**. Enable Pages from the `main` branch and the `/docs` folder, then verify the website loads before sharing it on LinkedIn. [Full setup guide](docs/PORTFOLIO_SETUP.md).
+GitHub Pages deployment has reported success. If the live page is unavailable, inspect [the Pages settings](https://github.com/L1F24BSCS0236/maarij-iqbal-portfolio/settings/pages) and [deployment Actions](https://github.com/L1F24BSCS0236/maarij-iqbal-portfolio/actions).
 
 ## Featured projects
 
@@ -62,7 +78,7 @@ Course titles, dates and verification URLs are transcribed from the supplied cer
 - Dark/light theme toggle with browser-local preference
 - Smooth but optional decorative animations; reduced-motion support
 - Interactive Android/web project category filters
-- Skills, education, and future certifications sections
+- Skills, education and three completed certificate entries
 - Project links pointing to the **original project repositories**, not copies of their application code
 - No analytics or unnecessary JavaScript dependencies
 
