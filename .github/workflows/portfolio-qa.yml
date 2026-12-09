@@ -6,6 +6,7 @@ on:
       - "docs/portfolio.css"
       - "docs/portfolio.js"
       - "docs/favicon.svg"
+      - "docs/assets/**"
       - "docs/tests/**"
       - ".github/workflows/portfolio-qa.yml"
   pull_request:
