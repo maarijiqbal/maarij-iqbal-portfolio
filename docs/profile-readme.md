@@ -9,7 +9,7 @@
 ![Profile views](https://komarev.com/ghpvc/?username=L1F24BSCS0236&label=Profile%20views&color=56C7D5&style=flat-square)
 ![GitHub followers](https://img.shields.io/github/followers/L1F24BSCS0236?style=flat-square&color=9189FF&label=Followers)
 
-[Projects](#-selected-projects) · [Tech stack](#-toolkit) · [Learning](#-currently-learning) · [Credentials](#-certifications)
+[Portfolio source](https://github.com/L1F24BSCS0236/maarij-iqbal-portfolio) · [Projects](#-selected-projects) · [Tech stack](#-toolkit) · [Learning](#-currently-learning) · [Credentials](#-certifications)
 
 </div>
 
@@ -21,18 +21,18 @@ I like projects that connect theory with useful workflows: student productivity,
 
 - 🎓 **Education:** BS Computer Science, University of Central Punjab
 - 🧭 **Interests:** Applied AI · Android development · Cybersecurity · Full-stack systems
-- 🛠️ **Experience:** Kotlin/Jetpack Compose, React/TypeScript, Python, C++, SQLite
+- 🛠️ **Technologies:** Python, C, C++, SQL, Kotlin/Jetpack Compose, React/TypeScript, SQLite
 - 🎯 **Goal:** Develop well-engineered projects and gain experience through internships and collaboration
 
 ## ✦ Toolkit
 
 <div align="center">
 
-<img src="https://skillicons.dev/icons?i=python,cpp,kotlin,androidstudio,react,ts,html,css,tailwind,sqlite,git,github,vscode&perline=7" alt="Python, C++, Kotlin, Android Studio, React, TypeScript, HTML, CSS, Tailwind, SQLite, Git, GitHub and VS Code skills" />
+<img src="https://skillicons.dev/icons?i=python,c,cpp,kotlin,androidstudio,react,ts,html,css,tailwind,sqlite,git,github,vscode&perline=7" alt="Python, C, C++, Kotlin, Android Studio, React, TypeScript, HTML, CSS, Tailwind, SQLite, Git, GitHub and VS Code tools" />
 
 </div>
 
-> I use these technologies at different levels. This list describes technologies I've studied or used, not a claim of expert proficiency in all of them.
+> I also work with **SQL** and study **Artificial Intelligence concepts and generative AI integration**. These technologies reflect coursework or project use at different levels, not a claim of expert proficiency in all of them.
 
 ## ✦ Selected projects
 
@@ -82,7 +82,9 @@ Software systems  → testing, backend APIs and reliable data persistence
 
 ## ✦ Certifications
 
-**Verified certificates and credentials will be added here.** Coursera certificates and NDG Linux Essentials are planned for this section once the credential titles, issuers, verification links and dates are supplied.
+**Coursera certificates and NDG Linux Essentials:** awaiting certificate uploads. Exact course titles, issuers, completion dates and verification links will be shown only after the source documents are reviewed.
+
+**Résumé and portrait:** placeholders are ready in the separate portfolio website. The downloadable résumé and profile photo will be added after files are provided.
 
 ## ✦ Get in touch
 
