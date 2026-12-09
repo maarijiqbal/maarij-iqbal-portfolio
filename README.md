@@ -37,7 +37,9 @@ The portfolio highlights **Python, SQL, Artificial Intelligence, C++, and C**, a
 
 ## Profile image, résumé & certificates
 
-The website includes an initials-based portrait placeholder, a résumé card and planned credential cards for **Coursera** and **NDG Linux Essentials**. Actual images, documents, course titles, completion dates and verification URLs will be added when provided; no missing-asset download links are published.
+The website now displays the supplied profile photo and three accurately documented credentials: **AI For Everyone** (DeepLearning.AI / Coursera, June 21, 2025), **Prompt Engineering for ChatGPT** (Vanderbilt University / Coursera, June 21, 2025), and **Linux Essentials** (Cisco Networking Academy / NDG, October 11, 2026). Official Coursera credential URLs appear on the site; the Linux certificate did not contain a public verification URL.
+
+A downloadable **résumé remains pending**, so no broken résumé link is displayed. The original certificate PDF files have not been copied into the public repository; only certificate details and references are shown.
 
 See the **[photo / résumé / certificate upload guide](docs/ASSET_UPLOAD_GUIDE.md)** for recommended filenames, privacy checks and integration instructions.
 
