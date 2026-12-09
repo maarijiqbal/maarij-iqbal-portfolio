@@ -1,109 +1,123 @@
 <div align="center">
 
-<a href="https://l1f24bscs0236.github.io/maarij-iqbal-portfolio/"><img src="docs/assets/github-profile-header.gif" alt="Animated profile banner: M. Maarij Iqbal — developer portfolio" width="100%" /></a>
+<a href="https://l1f24bscs0236.github.io/maarij-iqbal-portfolio/"><img src="https://raw.githubusercontent.com/L1F24BSCS0236/maarij-iqbal-portfolio/main/docs/assets/github-profile-header.gif" alt="Animated header: Muhammad Maarij Iqbal, Android, AI, web development and cybersecurity" width="100%" /></a>
 
-<img src="docs/assets/profile-photo.jpg" alt="M. Maarij Iqbal portrait" width="120" />
+<a href="https://l1f24bscs0236.github.io/maarij-iqbal-portfolio/"><img src="https://raw.githubusercontent.com/L1F24BSCS0236/maarij-iqbal-portfolio/main/docs/assets/profile-photo.jpg" alt="Muhammad Maarij Iqbal - portrait" width="112" /></a>
 
-# M. Maarij Iqbal · Developer Portfolio
+<h1>Muhammad Maarij Iqbal</h1>
 
-**A separate, responsive personal portfolio showcasing Android development, AI integration, and modern web projects.**
+<b>Computer Science Undergraduate · University of Central Punjab, Lahore</b>
 
-![Portfolio quality checks](https://github.com/L1F24BSCS0236/maarij-iqbal-portfolio/actions/workflows/portfolio-qa.yml/badge.svg)
+<br/>
 
-<p>
-<a href="https://l1f24bscs0236.github.io/maarij-iqbal-portfolio/"><img alt="Open website" src="https://img.shields.io/badge/PORTFOLIO-OPEN%20WEBSITE-18a999?style=for-the-badge&logo=googlechrome&logoColor=white"/></a>
-<a href="docs/assets/maarij-iqbal-resume.pdf"><img alt="View CV" src="https://img.shields.io/badge/CV-VIEW%20PDF-283b59?style=for-the-badge&logo=adobeacrobatreader&logoColor=white"/></a>
-<a href="https://raw.githubusercontent.com/L1F24BSCS0236/maarij-iqbal-portfolio/main/docs/assets/maarij-iqbal-resume.pdf"><img alt="Download CV" src="https://img.shields.io/badge/CV-DOWNLOAD-5267c8?style=for-the-badge&logo=files&logoColor=white"/></a>
-</p>
-<p>
-<a href="https://l1f24bscs0236.github.io/maarij-iqbal-portfolio/#certifications"><img alt="View certificates" src="https://img.shields.io/badge/CERTIFICATES-VIEW%20ALL-7a56ba?style=for-the-badge&logo=awesomelists&logoColor=white"/></a>
-<a href="https://www.linkedin.com/in/maarij-iqbal-6b0426332"><img alt="Go to LinkedIn" src="https://img.shields.io/badge/LINKEDIN-CONNECT-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white"/></a>
-<a href="https://l1f24bscs0236.github.io/maarij-iqbal-portfolio/#projects"><img alt="View projects" src="https://img.shields.io/badge/PROJECTS-EXPLORE-334155?style=for-the-badge&logo=github&logoColor=white"/></a>
-</p>
+<sub>Android Development · Web Engineering · AI Integration · Cybersecurity Fundamentals</sub>
 
-[View website files](docs/index.html) · [Browse projects](#featured-projects) · [Hosting instructions](docs/PORTFOLIO_SETUP.md)
+<br/><br/>
+
+<img src="https://komarev.com/ghpvc/?username=L1F24BSCS0236&label=Profile%20Views&color=60dcc2&style=flat-square" alt="GitHub profile view counter" />
+<img src="https://img.shields.io/github/followers/L1F24BSCS0236?style=flat-square&color=8b99ee&label=Followers" alt="GitHub followers" />
 
 </div>
 
-## GitHub profile homepage
 
-The [professionally designed profile README](docs/profile-readme.md) is ready to use with this repository's **animated GIF**, photo, portfolio and CV badges, LinkedIn button, credentials and project cards.
+**A custom, responsive personal portfolio featuring real software projects, certifications, technical skills, and an ATS-friendly public CV.**
 
-To display it at the top of your **main GitHub profile**, create the public repository named exactly `L1F24BSCS0236` and copy `docs/profile-readme.md` to that new repository's root `README.md`. This separate repository is required by GitHub; adding the draft here alone does not change your account's profile homepage.
+## ✦ Explore the portfolio
 
-## Overview
+<div align="center">
 
-A custom HTML/CSS/JavaScript portfolio for **M. Maarij Iqbal**, a BS Computer Science student at the University of Central Punjab, Lahore, Pakistan. It showcases real coursework and applications without claiming unverified work experience or completed certifications.
+<a href="https://l1f24bscs0236.github.io/maarij-iqbal-portfolio/"><img src="https://raw.githubusercontent.com/L1F24BSCS0236/maarij-iqbal-portfolio/main/docs/assets/profile-ui/button-portfolio.svg" alt="Explore my full portfolio website" width="420" /></a>
+<a href="https://github.com/L1F24BSCS0236/maarij-iqbal-portfolio/blob/main/docs/assets/maarij-iqbal-resume.pdf"><img src="https://raw.githubusercontent.com/L1F24BSCS0236/maarij-iqbal-portfolio/main/docs/assets/profile-ui/button-cv-view.svg" alt="View my CV PDF" width="420" /></a>
 
-**Current website source:** [`docs/index.html`](docs/index.html)
+<br/>
 
-**Portfolio website:** [l1f24bscs0236.github.io/maarij-iqbal-portfolio](https://l1f24bscs0236.github.io/maarij-iqbal-portfolio/)
+<a href="https://l1f24bscs0236.github.io/maarij-iqbal-portfolio/assets/maarij-iqbal-resume.pdf"><img src="https://raw.githubusercontent.com/L1F24BSCS0236/maarij-iqbal-portfolio/main/docs/assets/profile-ui/button-cv-download.svg" alt="Get a copy of my CV" width="420" /></a>
+<a href="https://l1f24bscs0236.github.io/maarij-iqbal-portfolio/#certifications"><img src="https://raw.githubusercontent.com/L1F24BSCS0236/maarij-iqbal-portfolio/main/docs/assets/profile-ui/button-certificates.svg" alt="Open certificates and credentials" width="420" /></a>
 
-GitHub Pages deployment has reported success. If the live page is unavailable, inspect [the Pages settings](https://github.com/L1F24BSCS0236/maarij-iqbal-portfolio/settings/pages) and [deployment Actions](https://github.com/L1F24BSCS0236/maarij-iqbal-portfolio/actions).
+<br/>
 
-## Featured projects
+<a href="https://www.linkedin.com/in/maarij-iqbal-6b0426332"><img src="https://raw.githubusercontent.com/L1F24BSCS0236/maarij-iqbal-portfolio/main/docs/assets/profile-ui/button-linkedin.svg" alt="Connect with me on LinkedIn" width="420" /></a>
+<a href="https://l1f24bscs0236.github.io/maarij-iqbal-portfolio/#projects"><img src="https://raw.githubusercontent.com/L1F24BSCS0236/maarij-iqbal-portfolio/main/docs/assets/profile-ui/button-projects.svg" alt="Browse featured projects" width="420" /></a>
 
-| Project | Focus | Repository |
-| --- | --- | --- |
-| **StudyMate AI** | Android productivity app with Gemini-assisted studying | [Study-Mate-AI-App](https://github.com/L1F24BSCS0236/Study-Mate-AI-App) |
-| **Smart Result Manager** | Student records, grading and exam result workflows | [School-student-record-management-app](https://github.com/L1F24BSCS0236/School-student-record-management-app) |
-| **Life Care Pharmacy** | React/TypeScript inventory and billing prototype | [Life-Care-pharmacy-app](https://github.com/L1F24BSCS0236/Life-Care-pharmacy-app) |
+<br/>
 
-## Technical skills
+</div>
 
-The portfolio highlights **Python, SQL, Artificial Intelligence, C++, and C**, alongside Kotlin, Jetpack Compose, React and TypeScript. Skills are described at a level supported by coursework and portfolio projects.
 
-## Profile image, résumé & certificates
+<div align="center">
+<sub>These are clickable graphical buttons, not screenshots. The public CV omits a personal phone number.</sub>
+</div>
 
-The website now displays the supplied profile photo and three accurately documented credentials: **AI For Everyone** (DeepLearning.AI / Coursera, June 21, 2025), **Prompt Engineering for ChatGPT** (Vanderbilt University / Coursera, June 21, 2025), and **Linux Essentials** (Cisco Networking Academy / NDG, October 11, 2026). Official Coursera credential URLs appear on the site; the Linux certificate did not contain a public verification URL.
+## ✦ Featured work
 
-A [downloadable, one-page ATS-friendly résumé](docs/assets/maarij-iqbal-resume.pdf) is now published. The public edition omits the personal phone number and excludes F.Sc. education; its text-based PDF is reproducibly generated by [the résumé script](scripts/build_resume.py). Original certificate PDF files are not published; the website displays their details and links.
+<div align="center">
 
-See the **[photo / résumé / certificate upload guide](docs/ASSET_UPLOAD_GUIDE.md)** for recommended filenames, privacy checks and integration instructions.
+<a href="https://github.com/L1F24BSCS0236/Study-Mate-AI-App"><img src="https://raw.githubusercontent.com/L1F24BSCS0236/maarij-iqbal-portfolio/main/docs/assets/profile-ui/project-studymate.svg" alt="StudyMate AI, Android study companion with Gemini AI" width="855" /></a>
 
-## Completed courses and credentials
+<br/>
 
-| Certificate | Issuer | Completion date | Credential |
-| --- | --- | --- | --- |
-| **AI For Everyone** | DeepLearning.AI / Coursera | June 21, 2025 | [Coursera certificate](https://coursera.org/verify/PMPDWAF1VI0P) |
-| **Prompt Engineering for ChatGPT** | Vanderbilt University / Coursera | June 21, 2025 | [Coursera certificate](https://coursera.org/verify/9TAWSCCCEK1R) |
-| **Linux Essentials** | NDG / Cisco Networking Academy | October 11, 2026 | Certificate ID recorded on the portfolio site |
+<a href="https://github.com/L1F24BSCS0236/School-student-record-management-app"><img src="https://raw.githubusercontent.com/L1F24BSCS0236/maarij-iqbal-portfolio/main/docs/assets/profile-ui/project-results.svg" alt="Smart Result Manager, student records and exam result app" width="855" /></a>
 
-Course titles, dates and verification URLs are transcribed from the supplied certificates; the Coursera pages were not independently accessible during this review. The original PDF files are not published in this public repository.
+<br/>
 
-## Website features
+<a href="https://github.com/L1F24BSCS0236/Life-Care-pharmacy-app"><img src="https://raw.githubusercontent.com/L1F24BSCS0236/maarij-iqbal-portfolio/main/docs/assets/profile-ui/project-pharmacy.svg" alt="Life Care Pharmacy, React and TypeScript pharmacy management prototype" width="855" /></a>
 
-- Responsive desktop and mobile design
-- Accessible navigation with skip link and keyboard support
-- Dark/light theme toggle with browser-local preference
-- Smooth but optional decorative animations; reduced-motion support
-- Interactive Android/web project category filters
-- Skills, education and three completed certificate entries
-- Project links pointing to the **original project repositories**, not copies of their application code
-- No analytics or unnecessary JavaScript dependencies
+<br/>
 
-## File structure
+</div>
 
-```text
-maarij-iqbal-portfolio/
-├── README.md
-├── docs/
-│   ├── index.html
-│   ├── portfolio.css
-│   ├── portfolio.js
-│   ├── favicon.svg
-│   ├── assets/
-│   │   └── profile-banner.svg
-│   ├── profile-readme.md        # Prepared GitHub profile text
-│   ├── PORTFOLIO_SETUP.md
-│   └── tests/
-│       └── portfolio-smoke.mjs
-└── .github/
-    └── workflows/
-        └── portfolio-qa.yml
-```
 
-## Local preview
+<div align="center">
+<sub>Academic applications and frontend prototypes. Each linked repository explains its current features and limitations.</sub>
+</div>
+
+## ✦ Certificates and learning
+
+<div align="center">
+
+<a href="https://coursera.org/verify/PMPDWAF1VI0P"><img src="https://raw.githubusercontent.com/L1F24BSCS0236/maarij-iqbal-portfolio/main/docs/assets/profile-ui/certificate-ai.svg" alt="AI For Everyone, DeepLearning.AI and Coursera, June 2025" width="416" /></a>
+<a href="https://coursera.org/verify/9TAWSCCCEK1R"><img src="https://raw.githubusercontent.com/L1F24BSCS0236/maarij-iqbal-portfolio/main/docs/assets/profile-ui/certificate-prompt.svg" alt="Prompt Engineering for ChatGPT, Vanderbilt University and Coursera, June 2025" width="416" /></a>
+
+<br/>
+
+<a href="https://l1f24bscs0236.github.io/maarij-iqbal-portfolio/#certifications"><img src="https://raw.githubusercontent.com/L1F24BSCS0236/maarij-iqbal-portfolio/main/docs/assets/profile-ui/certificate-linux.svg" alt="Linux Essentials, NDG and Cisco Networking Academy, October 2026" width="416" /></a>
+
+<br/>
+
+</div>
+
+
+<div align="center">
+<sub>Credential names and dates reflect the supplied certificates. Coursera verification links are printed on those documents.</sub>
+</div>
+
+## ✦ Tools I work with
+
+<div align="center">
+
+<img src="https://skillicons.dev/icons?i=python,c,cpp,kotlin,react,ts,html,css,tailwind,sqlite,git,github,androidstudio,vscode&perline=7" alt="Python, C, C++, Kotlin, React, TypeScript, HTML, CSS, Tailwind, SQLite, Git, GitHub, Android Studio and VS Code" width="510" />
+
+**Python · SQL · C · C++ · Kotlin · React · TypeScript · Artificial Intelligence**
+
+</div>
+
+---
+
+## About this repository
+
+This repository contains the source for my personal portfolio. The production website is built with **HTML, CSS and JavaScript** (no external JavaScript dependencies) and published through GitHub Pages.
+
+**Live website:** [https://l1f24bscs0236.github.io/maarij-iqbal-portfolio/](https://l1f24bscs0236.github.io/maarij-iqbal-portfolio/)
+
+**Public CV:** [View the PDF](docs/assets/maarij-iqbal-resume.pdf) · [Résumé source generator](scripts/build_resume.py)
+
+**Site source:** [`docs/index.html`](docs/index.html) · [`docs/portfolio.css`](docs/portfolio.css) · [`docs/portfolio.js`](docs/portfolio.js)
+
+**GitHub profile design:** [`docs/profile-readme.md`](docs/profile-readme.md)
+
+The website includes light/dark modes, subtle motion, a responsive layout, a profile portrait, project filters, three certificate entries, and an accessible résumé download.
+
+### Preview locally
 
 ```bash
 git clone https://github.com/L1F24BSCS0236/maarij-iqbal-portfolio.git
@@ -111,26 +125,27 @@ cd maarij-iqbal-portfolio/docs
 python -m http.server 8000
 ```
 
-Open [http://localhost:8000](http://localhost:8000). No framework build step is required to serve the site.
+Visit `http://localhost:8000` to preview the site.
 
-## Verification
+### Quality checks
 
-The [GitHub Actions workflow](.github/workflows/portfolio-qa.yml) checks JavaScript syntax and uses Playwright/Chromium to test desktop and mobile layout, project filtering, theme switching, and navigation. Its latest run status appears in GitHub Actions.
+[![Portfolio website QA](https://github.com/L1F24BSCS0236/maarij-iqbal-portfolio/actions/workflows/portfolio-qa.yml/badge.svg)](https://github.com/L1F24BSCS0236/maarij-iqbal-portfolio/actions/workflows/portfolio-qa.yml)
+[![Build animated profile header](https://github.com/L1F24BSCS0236/maarij-iqbal-portfolio/actions/workflows/profile-header.yml/badge.svg)](https://github.com/L1F24BSCS0236/maarij-iqbal-portfolio/actions/workflows/profile-header.yml)
 
-## Publishing
+GitHub Actions checks the website in Chromium at mobile and desktop widths. The animated header and public résumé are generated reproducibly by scripts in this repository.
 
-Go to **[Settings → Pages](https://github.com/L1F24BSCS0236/maarij-iqbal-portfolio/settings/pages)** and select **Deploy from a branch → `main` → `/docs` → Save**.
+### Add this design to my GitHub homepage
 
-When the deployed URL opens successfully, add it to LinkedIn's contact info or Featured section. The provided [publishing guide](docs/PORTFOLIO_SETUP.md) has details.
+The [animated GitHub profile README](docs/profile-readme.md) is ready. GitHub displays it on the account homepage only after a **public** repository named exactly `L1F24BSCS0236` is created and its root `README.md` contains that content. This repository remains the separate home for the portfolio website and visual assets.
 
-## Credentials and future updates
+### Project and privacy notes
 
-The portfolio currently lists the three supplied course certificates with their titles, issuers and completion dates. The Coursera credential URLs are taken from the uploaded certificates. See the résumé generator and public PDF above for the latest internship-focused information; update skills, projects, and credentials when new experience is documented.
+The application repositories demonstrate coursework and prototypes, not production security or deployment certification. The public CV intentionally omits a personal phone number; it includes professional contact links. The original certificate PDFs are not published here—only their details and provided verification links.
 
-## Credit
-
-Website design and development for an academic software portfolio. Project repositories and third-party technologies are linked and described accurately; demo/prototype limitations are acknowledged.
+<div align="center">
 
 ---
 
-<div align="center"><sub>Build · Test · Improve</sub></div>
+<sub>Designed and developed to show my learning journey. Build · Test · Improve.</sub>
+
+</div>
