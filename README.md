@@ -31,6 +31,16 @@ A custom HTML/CSS/JavaScript portfolio for **M. Maarij Iqbal**, a BS Computer Sc
 | **Smart Result Manager** | Student records, grading and exam result workflows | [School-student-record-management-app](https://github.com/L1F24BSCS0236/School-student-record-management-app) |
 | **Life Care Pharmacy** | React/TypeScript inventory and billing prototype | [Life-Care-pharmacy-app](https://github.com/L1F24BSCS0236/Life-Care-pharmacy-app) |
 
+## Technical skills
+
+The portfolio highlights **Python, SQL, Artificial Intelligence, C++, and C**, alongside Kotlin, Jetpack Compose, React and TypeScript. Skills are described at a level supported by coursework and portfolio projects.
+
+## Profile image, résumé & certificates
+
+The website includes an initials-based portrait placeholder, a résumé card and planned credential cards for **Coursera** and **NDG Linux Essentials**. Actual images, documents, course titles, completion dates and verification URLs will be added when provided; no missing-asset download links are published.
+
+See the **[photo / résumé / certificate upload guide](docs/ASSET_UPLOAD_GUIDE.md)** for recommended filenames, privacy checks and integration instructions.
+
 ## Website features
 
 - Responsive desktop and mobile design
