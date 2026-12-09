@@ -1,108 +1,126 @@
+<!--
+  Professional GitHub profile README.
+  To activate on https://github.com/L1F24BSCS0236, create the public
+  GitHub repository named exactly L1F24BSCS0236 and paste this content
+  into its root README.md. The animated GIF and linked PDFs live in the
+  separate maarij-iqbal-portfolio repository.
+-->
+
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/L1F24BSCS0236/maarij-iqbal-portfolio/main/docs/assets/profile-banner.svg" alt="M. Maarij Iqbal | Computer Science | AI, cybersecurity and software engineering" width="100%" />
+<a href="https://l1f24bscs0236.github.io/maarij-iqbal-portfolio/">
+  <img src="https://raw.githubusercontent.com/L1F24BSCS0236/maarij-iqbal-portfolio/main/docs/assets/github-profile-header.gif" alt="Animated header: M. Maarij Iqbal - Android, web, AI and cybersecurity" width="100%" />
+</a>
 
-<img src="https://raw.githubusercontent.com/L1F24BSCS0236/maarij-iqbal-portfolio/main/docs/assets/profile-photo.jpg" alt="M. Maarij Iqbal — portrait" width="108" />
+<br/><br/>
 
-### Building thoughtful software, one project at a time.
+<a href="https://l1f24bscs0236.github.io/maarij-iqbal-portfolio/">
+  <img src="https://raw.githubusercontent.com/L1F24BSCS0236/maarij-iqbal-portfolio/main/docs/assets/profile-photo.jpg" alt="Muhammad Maarij Iqbal - profile portrait" width="112" />
+</a>
 
-**BSCS undergraduate at the University of Central Punjab, Lahore** · **AI & Cybersecurity learner** · **Android and Web Developer**
+<h2>Hi there, I'm Muhammad Maarij Iqbal 👋</h2>
 
-![Profile views](https://komarev.com/ghpvc/?username=L1F24BSCS0236&label=Profile%20views&color=56C7D5&style=flat-square)
-![GitHub followers](https://img.shields.io/github/followers/L1F24BSCS0236?style=flat-square&color=9189FF&label=Followers)
+<strong>Computer Science Student at UCP, Lahore</strong><br/>
+Android & Web Development · Applied AI · Cybersecurity
 
-[Portfolio source](https://github.com/L1F24BSCS0236/maarij-iqbal-portfolio) · [Projects](#-selected-projects) · [Tech stack](#-toolkit) · [Learning](#-currently-learning) · [Credentials](#-certifications)
+<br/><br/>
+
+<img src="https://komarev.com/ghpvc/?username=L1F24BSCS0236&label=Profile%20views&color=52cbb3&style=flat-square" alt="Profile views" />
+<img src="https://img.shields.io/github/followers/L1F24BSCS0236?style=flat-square&color=8295e9&label=GitHub%20followers" alt="GitHub followers" />
+
+<br/><br/>
+
+<h3>🚀 Explore my work</h3>
+
+<a href="https://l1f24bscs0236.github.io/maarij-iqbal-portfolio/">
+  <img alt="Open portfolio website" src="https://img.shields.io/badge/PORTFOLIO-OPEN%20WEBSITE-18a999?style=for-the-badge&logo=googlechrome&logoColor=white" />
+</a>
+<a href="https://github.com/L1F24BSCS0236/maarij-iqbal-portfolio/blob/main/docs/assets/maarij-iqbal-resume.pdf">
+  <img alt="View my CV" src="https://img.shields.io/badge/CV-VIEW%20PDF-283b59?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" />
+</a>
+<a href="https://raw.githubusercontent.com/L1F24BSCS0236/maarij-iqbal-portfolio/main/docs/assets/maarij-iqbal-resume.pdf">
+  <img alt="Download my CV" src="https://img.shields.io/badge/CV-DOWNLOAD-5267c8?style=for-the-badge&logo=files&logoColor=white" />
+</a>
+
+<br/>
+
+<a href="https://l1f24bscs0236.github.io/maarij-iqbal-portfolio/#certifications">
+  <img alt="View certifications" src="https://img.shields.io/badge/CERTIFICATES-VIEW%20ALL-7a56ba?style=for-the-badge&logo=awesomelists&logoColor=white" />
+</a>
+<a href="https://www.linkedin.com/in/maarij-iqbal-6b0426332">
+  <img alt="Visit LinkedIn profile" src="https://img.shields.io/badge/LINKEDIN-CONNECT-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white" />
+</a>
+<a href="https://l1f24bscs0236.github.io/maarij-iqbal-portfolio/#projects">
+  <img alt="Explore projects" src="https://img.shields.io/badge/PROJECTS-EXPLORE-334155?style=for-the-badge&logo=github&logoColor=white" />
+</a>
+
+<br/><br/>
+
+<sub>Each badge is clickable. The portfolio includes a public, phone-free résumé; a private job-application version is not shared here.</sub>
 
 </div>
-
-## ✦ About me
-
-I'm **M. Maarij Iqbal**, a Computer Science student at **UCP, Lahore**, interested in **AI-powered applications, defensive cybersecurity, and software engineering**.
-
-I like projects that connect theory with useful workflows: student productivity, school results, pharmacy inventory and programming fundamentals. My approach is to keep learning, test what I build, and document limitations honestly.
-
-- 🎓 **Education:** BS Computer Science, University of Central Punjab
-- 🧭 **Interests:** Applied AI · Android development · Cybersecurity · Full-stack systems
-- 🛠️ **Technologies:** Python, C, C++, SQL, Kotlin/Jetpack Compose, React/TypeScript, SQLite
-- 🎯 **Goal:** Develop well-engineered projects and gain experience through internships and collaboration
-
-## ✦ Toolkit
-
-<div align="center">
-
-<img src="https://skillicons.dev/icons?i=python,c,cpp,kotlin,androidstudio,react,ts,html,css,tailwind,sqlite,git,github,vscode&perline=7" alt="Python, C, C++, Kotlin, Android Studio, React, TypeScript, HTML, CSS, Tailwind, SQLite, Git, GitHub and VS Code tools" />
-
-</div>
-
-> I also work with **SQL** and study **Artificial Intelligence concepts and generative AI integration**. These technologies reflect coursework or project use at different levels, not a claim of expert proficiency in all of them.
-
-## ✦ Selected projects
-
-Here are some of the applications and technical exercises I've worked on. I prioritize real-world problems, understandable code, and projects I can keep improving.
-
-### 🚀 Featured applications
-
-| Project | What it does | Technologies | Repository |
-| :--- | :--- | :--- | :--- |
-| **🧠 StudyMate AI** | Android study companion with AI-assisted explanations, summaries, quizzes, scheduling, attendance, flashcards and focus sessions. | Kotlin · Jetpack Compose · Room · Gemini API | [**View project ↗**](https://github.com/L1F24BSCS0236/Study-Mate-AI-App) 🌐 Public · security review needed |
-| **🏫 GHSS Smart Result Manager** | Manage classes, students, examinations, marks, grades, rankings, CSV exports and shareable result cards. | Kotlin · Jetpack Compose · Room · JUnit | [**View project ↗**](https://github.com/L1F24BSCS0236/School-student-record-management-app) 🌐 Public · privacy review needed |
-| **💊 Life Care Pharmacy** | Responsive pharmacy-management **prototype** with inventory, billing, sales reports and expiry alerts. | React · TypeScript · Vite · Tailwind CSS | [**View project ↗**](https://github.com/L1F24BSCS0236/Life-Care-pharmacy-app) 🌐 Public · prototype |
-
-> **Access note:** These flagship repositories are now public, but they remain learning/prototype projects. Their READMEs identify security and production-readiness limitations. Do not use them with real student, pharmacy or personal data without a security and privacy review.
-
-### 💻 Programming, AI coursework & cybersecurity foundations
-
-| Repository | Focus | Visibility |
-| :--- | :--- | :--- |
-| [**Python Fundamentals / AI Lab 1**](https://github.com/L1F24BSCS0236/AI-LAB-1) | Python syntax, functions, strings, control flow and Jupyter notebook exercises | 🔒 Private |
-| [**AI Lab 2**](https://github.com/L1F24BSCS0236/AI-LAB-2) · [**AI Lab 3**](https://github.com/L1F24BSCS0236/AI-LAB-3) | Python practice notebooks and foundational programming exercises | 🔒 Private |
-| [**Information Security Lab 2**](https://github.com/L1F24BSCS0236/Information-security-lab-2) · [**Lab 3**](https://github.com/L1F24BSCS0236/Information-security-lab-3) | Classical ciphers and cryptography exercises in C++ | 🔒 Private |
-| [**BST Practice in C++**](https://github.com/L1F24BSCS0236/DSA-FINAL-BST-PRACTICE-CODE) | Binary search tree insertion, deletion, searching and traversals | 🔒 Private |
-| [**Database Systems Labs**](https://github.com/L1F24BSCS0236/DATA-BASE-SYSTEMS-LABS) | Database coursework and lab reports | 🔒 Private |
-| [**Operating Systems Lab 6**](https://github.com/L1F24BSCS0236/OS-LAB-6) | Operating systems coursework | 🔒 Private |
-
-**Portfolio direction:** I'm developing these foundations toward more complete AI and defensive cybersecurity applications. Coursework demonstrations are not described as trained ML systems or production security tools.
-
-## ✦ Currently learning
-
-```text
-Applied AI        → evaluation, meaningful datasets and responsible integration
-Cybersecurity     → secure coding, network monitoring and defensive tooling
-Software systems  → testing, backend APIs and reliable data persistence
-```
-
-## ✦ GitHub activity
-
-<div align="center">
-
-<img src="https://github-readme-stats.vercel.app/api?username=L1F24BSCS0236&show_icons=true&hide_border=true&theme=tokyonight&include_all_commits=false" alt="Public GitHub activity summary" />
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=L1F24BSCS0236&layout=compact&hide_border=true&theme=tokyonight" alt="Languages used in public GitHub repositories" />
-
-</div>
-
-> These third-party widgets are optional and may be unavailable during service outages. They count visible public activity and do not summarize all private coursework.
-
-## ✦ Certifications
-
-| Certificate | Issuer / platform | Completion date | Credential |
-| --- | --- | --- | --- |
-| **AI For Everyone** | DeepLearning.AI · Coursera | June 21, 2025 | [View on Coursera](https://coursera.org/verify/PMPDWAF1VI0P) |
-| **Prompt Engineering for ChatGPT** | Vanderbilt University · Coursera | June 21, 2025 | [View on Coursera](https://coursera.org/verify/9TAWSCCCEK1R) |
-| **Linux Essentials** | NDG · Cisco Networking Academy | October 11, 2026 | Completion certificate supplied; no public verification URL provided |
-
-Certificate details are taken from the supplied documents; the Coursera links are printed on those certificates.
-
-**Portrait:** added to the [portfolio website](https://github.com/L1F24BSCS0236/maarij-iqbal-portfolio). **Résumé:** still pending upload.
-
-## ✦ Get in touch
-
-- **GitHub:** [@L1F24BSCS0236](https://github.com/L1F24BSCS0236)
-- **LinkedIn:** Link will be added once the exact profile URL is confirmed.
-
-<div align="center">
 
 ---
 
-<sub>Curiosity → experiments → engineering → impact.</sub>
+### 👨‍💻 About me
+
+I'm a **BS Computer Science undergraduate at the University of Central Punjab (UCP)**, interested in building useful Android and web applications and learning how to design more dependable software.
+
+- 💻 **Languages:** Python, SQL, C, C++, Kotlin, JavaScript, TypeScript
+- 🧠 **AI:** AI concepts and Gemini API integration for learning tools
+- 🛠️ **Frameworks / tools:** Jetpack Compose, React, Room/SQLite, Git, GitHub, HTML, CSS, Tailwind
+- 🔒 **Focus:** Responsible AI integration, cybersecurity fundamentals, software engineering
+- 🎯 **Goal:** Software developer internships, real-world projects, and continuous learning
+
+### 🌟 Featured projects
+
+| Project | What it does | Stack | Open |
+| :--- | :--- | :--- | :---: |
+| **🧠 StudyMate AI** | Android study companion with AI explanations, notes, flashcards, quizzes, study planner, attendance and focus tools. | Kotlin · Compose · Room · Gemini API | [Repository ↗](https://github.com/L1F24BSCS0236/Study-Mate-AI-App) |
+| **🏫 Smart Result Manager** | School record and exam result workflows with grade calculations, rankings and reports. | Kotlin · Compose · Room | [Repository ↗](https://github.com/L1F24BSCS0236/School-student-record-management-app) |
+| **💊 Life Care Pharmacy** | React pharmacy inventory, billing, reporting and expiry-alert **prototype**. | React · TypeScript · Vite | [Repository ↗](https://github.com/L1F24BSCS0236/Life-Care-pharmacy-app) |
+| **🌐 My Portfolio** | Responsive personal website with animations, projects, credentials and CV download. | HTML · CSS · JavaScript | [Live site ↗](https://l1f24bscs0236.github.io/maarij-iqbal-portfolio/) |
+
+<sub>These projects are academic prototypes / works in progress. Public source does not mean production readiness or verified deployment of each app.</sub>
+
+### 🛠️ Technical toolkit
+
+<div align="center">
+
+<img src="https://skillicons.dev/icons?i=python,c,cpp,kotlin,react,ts,html,css,tailwind,sqlite,git,github,androidstudio,vscode&perline=7" alt="Python, C, C++, Kotlin, React, TypeScript, HTML, CSS, Tailwind, SQLite, Git, GitHub, Android Studio and VS Code" />
+
+<br/>
+
+<strong>Also working with:</strong> SQL · JavaScript · AI foundations · Generative AI APIs · Object-Oriented Programming · Data Structures & Algorithms
+
+</div>
+
+### 🏅 Certifications
+
+| Course / credential | Issuer | Completed | Verify or view |
+| :--- | :--- | :--- | :--- |
+| **AI For Everyone** | DeepLearning.AI / Coursera | June 2025 | [Credential ↗](https://coursera.org/verify/PMPDWAF1VI0P) |
+| **Prompt Engineering for ChatGPT** | Vanderbilt University / Coursera | June 2025 | [Credential ↗](https://coursera.org/verify/9TAWSCCCEK1R) |
+| **Linux Essentials** | NDG / Cisco Networking Academy | October 2026 | [Portfolio details ↗](https://l1f24bscs0236.github.io/maarij-iqbal-portfolio/#certifications) |
+
+<sub>Course details were transcribed from the provided certificates. The Coursera links are printed on them; no separate public link was provided for the Linux certificate.</sub>
+
+### 🤝 Let's connect
+
+<div align="center">
+
+<a href="https://www.linkedin.com/in/maarij-iqbal-6b0426332">
+  <img alt="Connect on LinkedIn" src="https://img.shields.io/badge/LinkedIn-Connect-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white" />
+</a>
+<a href="https://l1f24bscs0236.github.io/maarij-iqbal-portfolio/">
+  <img alt="Visit professional portfolio" src="https://img.shields.io/badge/Portfolio-Visit-18a999?style=for-the-badge&logo=googlechrome&logoColor=white" />
+</a>
+<a href="https://github.com/L1F24BSCS0236/maarij-iqbal-portfolio/blob/main/docs/assets/maarij-iqbal-resume.pdf">
+  <img alt="Review CV" src="https://img.shields.io/badge/CV-Open%20PDF-334155?style=for-the-badge&logo=readthedocs&logoColor=white" />
+</a>
+
+<br/><br/>
+
+<sub>Curiosity → Build → Test → Improve.</sub>
 
 </div>
