@@ -37,7 +37,7 @@ The original certificate PDFs are not in the public repository. The website link
 
 ## 4. GitHub Pages & safety
 
-The expected deployment URL is `https://l1f24bscs0236.github.io/maarij-iqbal-portfolio/` after **Settings → Pages → Deploy from a branch → main /docs** is enabled.
+The expected deployment URL is `https://maarijiqbal.github.io/maarij-iqbal-portfolio/` after **Settings → Pages → Deploy from a branch → main /docs** is enabled.
 
 GitHub Pages publishes `docs/` to the public internet. Anything in `docs/assets/` may be accessible to everyone, even if not linked in the page.
 
