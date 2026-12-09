@@ -19,8 +19,17 @@ async function checkPage(label, width, height) {
     "Core skills should be visible and accurately labeled"
   );
   assert.equal(await page.locator("#resume").count(), 1, "Résumé section must exist");
-  assert.equal(await page.locator(".portrait-badge").count(), 1, "Portrait placeholder or photo must exist");
-  assert.ok(await page.locator("#certifications .credentials-card").count() >= 2, "Coursera and NDG certificate cards must exist");
+  const portrait = page.locator(".portrait-badge img");
+  assert.equal(await portrait.count(), 1, "Uploaded portrait must be displayed");
+  assert.equal(await portrait.getAttribute("src"), "assets/profile-photo.jpg");
+  const portraitLoaded = await portrait.evaluate(img => img.complete && img.naturalWidth > 0 && img.naturalHeight > 0);
+  assert.equal(portraitLoaded, true, "Portrait image must load");
+  assert.equal(await page.locator("#certifications .credentials-card").count(), 3, "All three uploaded certificate entries must appear");
+  assert.equal(await page.locator('a[href="https://coursera.org/verify/PMPDWAF1VI0P"]').count(), 1, "AI For Everyone credential link missing");
+  assert.equal(await page.locator('a[href="https://coursera.org/verify/9TAWSCCCEK1R"]').count(), 1, "Prompt Engineering credential link missing");
+  assert.equal(await page.getByRole("heading", { name: "Linux Essentials" }).count(), 1);
+  assert.equal(await page.getByRole("heading", { name: "AI For Everyone" }).count(), 1);
+  assert.equal(await page.getByRole("heading", { name: "Prompt Engineering for ChatGPT" }).count(), 1);
 
   await page.getByRole("button", { name: /Web/ }).click();
   assert.equal(await page.locator(".project-card:visible").count(), 1);
