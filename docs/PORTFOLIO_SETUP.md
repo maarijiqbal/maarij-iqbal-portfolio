@@ -49,6 +49,10 @@ Open http://localhost:8000 and check desktop/mobile widths. The site has no exte
 
 Automated checks are defined in \`.github/workflows/portfolio-qa.yml\`. They require GitHub Actions to be enabled for the repository.
 
+## Add your documents and profile picture
+
+The website now has ready-to-fill sections for a profile photograph, résumé and Coursera / NDG Linux Essentials credentials. Follow the [asset upload guide](ASSET_UPLOAD_GUIDE.md) after the files have been provided. Do not upload personal identity details or private contact information to a public Pages folder unintentionally.
+
 ## Future updates
 
 - Add verified credential titles, issuers, dates and verification links for Coursera and NDG Linux Essentials.
