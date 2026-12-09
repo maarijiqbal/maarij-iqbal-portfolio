@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 212" width="960" height="212" role="img" aria-label="StudyMate AI portfolio project card">
+<title>StudyMate AI - Plan smarter. Study better. Learn with AI.</title>
+<defs><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#0D1A2C"/><stop offset="100%" stop-color="#1D324B"/></linearGradient><radialGradient id="flare"><stop stop-color="#7CE9CF" stop-opacity=".20"/><stop offset="100%" stop-color="#7CE9CF" stop-opacity="0"/></radialGradient></defs>
+<rect width="960" height="212" rx="22" fill="url(#bg)"/><circle cx="820" cy="92" r="205" fill="url(#flare)"/>
+<rect x="1.5" y="1.5" width="957" height="209" rx="21" fill="none" stroke="#7CE9CF" stroke-opacity=".35" stroke-width="1.5"/>
+<path d="M36 51h65" stroke="#7CE9CF" stroke-width="3" stroke-linecap="round"/>
+<text x="36" y="35" fill="#7CE9CF" font-size="13" font-family="Arial,Segoe UI,sans-serif" letter-spacing="2.5" font-weight="700">ANDROID  /  GENERATIVE AI</text>
+<text x="35" y="100" fill="#F0F5FB" font-size="39" font-family="Arial,Segoe UI,sans-serif" font-weight="800" letter-spacing="-.7">StudyMate AI</text>
+<text x="37" y="129" fill="#ACC3D7" font-size="18" font-family="Arial,Segoe UI,sans-serif">Plan smarter. Study better. Learn with AI.</text>
+<rect x="36" y="167" width="82" height="27" rx="8" fill="#7CE9CF" fill-opacity=".10" stroke="#7CE9CF" stroke-opacity=".26"/><text x="77" y="185" font-family="Arial,Segoe UI,sans-serif" font-size="12" fill="#C7D8E6" text-anchor="middle">Kotlin</text><rect x="127" y="167" width="149" height="27" rx="8" fill="#7CE9CF" fill-opacity=".10" stroke="#7CE9CF" stroke-opacity=".26"/><text x="201.5" y="185" font-family="Arial,Segoe UI,sans-serif" font-size="12" fill="#C7D8E6" text-anchor="middle">Jetpack Compose</text><rect x="285" y="167" width="120" height="27" rx="8" fill="#7CE9CF" fill-opacity=".10" stroke="#7CE9CF" stroke-opacity=".26"/><text x="345" y="185" font-family="Arial,Segoe UI,sans-serif" font-size="12" fill="#C7D8E6" text-anchor="middle">Gemini API</text>
+<text x="886" y="31" font-size="13" font-weight="700" letter-spacing="1.5" text-anchor="middle" font-family="Arial,sans-serif" fill="#AEC1D4">01 / 03</text>
+<g transform="translate(738 35) rotate(8 73 75)">
+<rect x="23" y="0" width="139" height="175" rx="21" fill="#122E41" stroke="#80E7CF" stroke-opacity=".7" stroke-width="2"/>
+<rect x="36" y="17" width="113" height="140" rx="11" fill="#203A53"/>
+<rect x="64" y="7" width="55" height="4" rx="2" fill="#6E9AA7"/>
+<text x="46" y="42" fill="#86EBCD" font-size="13" font-weight="700" font-family="Arial,sans-serif">StudyMate</text>
+<rect x="46" y="55" width="87" height="18" rx="7" fill="#386875"/>
+<rect x="57" y="82" width="76" height="19" rx="7" fill="#41507C"/>
+<rect x="46" y="110" width="86" height="22" rx="7" fill="#386875"/>
+<rect x="48" y="138" width="30" height="5" rx="2" fill="#91CECD"/>
+<circle cx="93" cy="166" r="3.4" fill="#91CECD"/>
+</g>
+<path d="M896 176h23m-9-9 9 9-9 9" stroke="#7CE9CF" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
