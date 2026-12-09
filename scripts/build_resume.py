@@ -37,8 +37,8 @@ def create_resume(filename):
     add('name', 'MUHAMMAD MAARIJ IQBAL')
     add('role', 'Software Developer Internship | Computer Science Undergraduate')
     add('contact', 'Lahore, Pakistan | ' + link('mailto:maarijiqbal40@gmail.com', 'maarijiqbal40@gmail.com'))
-    add('contact', link('https://www.linkedin.com/in/maarij-iqbal-6b0426332', 'linkedin.com/in/maarij-iqbal-6b0426332') + ' | ' + link('https://github.com/L1F24BSCS0236', 'github.com/L1F24BSCS0236'))
-    add('contact', link('https://l1f24bscs0236.github.io/maarij-iqbal-portfolio/', 'Portfolio: l1f24bscs0236.github.io/maarij-iqbal-portfolio'))
+    add('contact', link('https://www.linkedin.com/in/maarij-iqbal-6b0426332', 'linkedin.com/in/maarij-iqbal-6b0426332') + ' | ' + link('https://github.com/maarijiqbal', 'github.com/maarijiqbal'))
+    add('contact', link('https://maarijiqbal.github.io/maarij-iqbal-portfolio/', 'Portfolio: maarijiqbal.github.io/maarij-iqbal-portfolio'))
 
     heading('PROFESSIONAL SUMMARY')
     add('body', 'BS Computer Science student at the University of Central Punjab (CGPA: 3.55) seeking a software developer internship. Experience building academic Android and React applications, with a foundation in Python, SQL, C, C++, object-oriented programming, data structures, and AI API integration.')
