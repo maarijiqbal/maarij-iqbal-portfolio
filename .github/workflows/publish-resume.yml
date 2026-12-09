@@ -1,0 +1,47 @@
+name: Publish ATS-friendly portfolio resume
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/build_resume.py"
+      - ".github/workflows/publish-resume.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  resume:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout portfolio
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install PDF generator
+        run: python -m pip install "reportlab==4.4.9"
+      - name: Generate public resume
+        run: python scripts/build_resume.py --output docs/assets/maarij-iqbal-resume.pdf
+      - name: Check PDF and privacy exclusions
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          path = Path('docs/assets/maarij-iqbal-resume.pdf')
+          content = path.read_bytes()
+          assert content.startswith(b'%PDF-') and len(content) > 1000, 'Missing/invalid PDF'
+          script = Path('scripts/build_resume.py').read_text()
+          assert '6442994' not in script, 'Public resume generator must not contain the personal phone number'
+          assert 'F.Sc.' not in script and 'Fauji Foundation College' not in script, 'Remove FSC section'
+          print('Verified public PDF header, size, and source privacy conditions')
+          PY
+      - name: Publish generated resume to GitHub
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/assets/maarij-iqbal-resume.pdf
+          if ! git diff --cached --quiet; then
+            git commit -m "docs(resume): publish ATS-friendly public resume PDF"
+            git push
+          else
+            echo "Resume is already up to date"
+          fi
