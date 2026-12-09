@@ -2,6 +2,8 @@
 
 <img src="docs/assets/profile-banner.svg" alt="M. Maarij Iqbal — developer portfolio" width="100%" />
 
+<img src="docs/assets/profile-photo.jpg" alt="M. Maarij Iqbal portrait" width="120" />
+
 # M. Maarij Iqbal · Developer Portfolio
 
 **A separate, responsive personal portfolio showcasing Android development, AI integration, and modern web projects.**
@@ -42,6 +44,16 @@ The website now displays the supplied profile photo and three accurately documen
 A downloadable **résumé remains pending**, so no broken résumé link is displayed. The original certificate PDF files have not been copied into the public repository; only certificate details and references are shown.
 
 See the **[photo / résumé / certificate upload guide](docs/ASSET_UPLOAD_GUIDE.md)** for recommended filenames, privacy checks and integration instructions.
+
+## Completed courses and credentials
+
+| Certificate | Issuer | Completion date | Credential |
+| --- | --- | --- | --- |
+| **AI For Everyone** | DeepLearning.AI / Coursera | June 21, 2025 | [Coursera certificate](https://coursera.org/verify/PMPDWAF1VI0P) |
+| **Prompt Engineering for ChatGPT** | Vanderbilt University / Coursera | June 21, 2025 | [Coursera certificate](https://coursera.org/verify/9TAWSCCCEK1R) |
+| **Linux Essentials** | NDG / Cisco Networking Academy | October 11, 2026 | Certificate ID recorded on the portfolio site |
+
+Course titles, dates and verification URLs are transcribed from the supplied certificates; the Coursera pages were not independently accessible during this review. The original PDF files are not published in this public repository.
 
 ## Website features
 
