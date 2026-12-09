@@ -1,16 +1,16 @@
 <!--
 This is the ready-to-publish personal GitHub profile README.
-GitHub only shows a profile README at github.com/L1F24BSCS0236
-when a public repository named L1F24BSCS0236 exists and has this
+GitHub only shows a profile README at github.com/maarijiqbal
+when a public repository named maarijiqbal exists and has this
 content in its root README.md.
 Graphic assets live in the separate portfolio repository.
 -->
 
 <div align="center">
 
-<a href="https://l1f24bscs0236.github.io/maarij-iqbal-portfolio/"><img src="https://raw.githubusercontent.com/L1F24BSCS0236/maarij-iqbal-portfolio/main/docs/assets/github-profile-header.gif" alt="Animated header: Muhammad Maarij Iqbal, Android, AI, web development and cybersecurity" width="100%" /></a>
+<a href="https://maarijiqbal.github.io/maarij-iqbal-portfolio/"><img src="https://raw.githubusercontent.com/maarijiqbal/maarij-iqbal-portfolio/main/docs/assets/github-profile-header.gif" alt="Animated header: Muhammad Maarij Iqbal, Android, AI, web development and cybersecurity" width="100%" /></a>
 
-<a href="https://l1f24bscs0236.github.io/maarij-iqbal-portfolio/"><img src="https://raw.githubusercontent.com/L1F24BSCS0236/maarij-iqbal-portfolio/main/docs/assets/profile-photo.jpg" alt="Muhammad Maarij Iqbal - portrait" width="112" /></a>
+<a href="https://maarijiqbal.github.io/maarij-iqbal-portfolio/"><img src="https://raw.githubusercontent.com/maarijiqbal/maarij-iqbal-portfolio/main/docs/assets/profile-photo.jpg" alt="Muhammad Maarij Iqbal - portrait" width="112" /></a>
 
 <h1>Muhammad Maarij Iqbal</h1>
 
@@ -22,8 +22,8 @@ Graphic assets live in the separate portfolio repository.
 
 <br/><br/>
 
-<img src="https://komarev.com/ghpvc/?username=L1F24BSCS0236&label=Profile%20Views&color=60dcc2&style=flat-square" alt="GitHub profile view counter" />
-<img src="https://img.shields.io/github/followers/L1F24BSCS0236?style=flat-square&color=8b99ee&label=Followers" alt="GitHub followers" />
+<img src="https://komarev.com/ghpvc/?username=maarijiqbal&label=Profile%20Views&color=60dcc2&style=flat-square" alt="GitHub profile view counter" />
+<img src="https://img.shields.io/github/followers/maarijiqbal?style=flat-square&color=8b99ee&label=Followers" alt="GitHub followers" />
 
 </div>
 
@@ -32,18 +32,18 @@ Graphic assets live in the separate portfolio repository.
 
 <div align="center">
 
-<a href="https://l1f24bscs0236.github.io/maarij-iqbal-portfolio/"><img src="https://raw.githubusercontent.com/L1F24BSCS0236/maarij-iqbal-portfolio/main/docs/assets/profile-ui/button-portfolio.svg" alt="Explore my full portfolio website" width="420" /></a>
-<a href="https://github.com/L1F24BSCS0236/maarij-iqbal-portfolio/blob/main/docs/assets/maarij-iqbal-resume.pdf"><img src="https://raw.githubusercontent.com/L1F24BSCS0236/maarij-iqbal-portfolio/main/docs/assets/profile-ui/button-cv-view.svg" alt="View my CV PDF" width="420" /></a>
+<a href="https://maarijiqbal.github.io/maarij-iqbal-portfolio/"><img src="https://raw.githubusercontent.com/maarijiqbal/maarij-iqbal-portfolio/main/docs/assets/profile-ui/button-portfolio.svg" alt="Explore my full portfolio website" width="420" /></a>
+<a href="https://github.com/maarijiqbal/maarij-iqbal-portfolio/blob/main/docs/assets/maarij-iqbal-resume.pdf"><img src="https://raw.githubusercontent.com/maarijiqbal/maarij-iqbal-portfolio/main/docs/assets/profile-ui/button-cv-view.svg" alt="View my CV PDF" width="420" /></a>
 
 <br/>
 
-<a href="https://l1f24bscs0236.github.io/maarij-iqbal-portfolio/assets/maarij-iqbal-resume.pdf"><img src="https://raw.githubusercontent.com/L1F24BSCS0236/maarij-iqbal-portfolio/main/docs/assets/profile-ui/button-cv-download.svg" alt="Get a copy of my CV" width="420" /></a>
-<a href="https://l1f24bscs0236.github.io/maarij-iqbal-portfolio/#certifications"><img src="https://raw.githubusercontent.com/L1F24BSCS0236/maarij-iqbal-portfolio/main/docs/assets/profile-ui/button-certificates.svg" alt="Open certificates and credentials" width="420" /></a>
+<a href="https://maarijiqbal.github.io/maarij-iqbal-portfolio/assets/maarij-iqbal-resume.pdf"><img src="https://raw.githubusercontent.com/maarijiqbal/maarij-iqbal-portfolio/main/docs/assets/profile-ui/button-cv-download.svg" alt="Get a copy of my CV" width="420" /></a>
+<a href="https://maarijiqbal.github.io/maarij-iqbal-portfolio/#certifications"><img src="https://raw.githubusercontent.com/maarijiqbal/maarij-iqbal-portfolio/main/docs/assets/profile-ui/button-certificates.svg" alt="Open certificates and credentials" width="420" /></a>
 
 <br/>
 
-<a href="https://www.linkedin.com/in/maarij-iqbal-6b0426332"><img src="https://raw.githubusercontent.com/L1F24BSCS0236/maarij-iqbal-portfolio/main/docs/assets/profile-ui/button-linkedin.svg" alt="Connect with me on LinkedIn" width="420" /></a>
-<a href="https://l1f24bscs0236.github.io/maarij-iqbal-portfolio/#projects"><img src="https://raw.githubusercontent.com/L1F24BSCS0236/maarij-iqbal-portfolio/main/docs/assets/profile-ui/button-projects.svg" alt="Browse featured projects" width="420" /></a>
+<a href="https://www.linkedin.com/in/maarij-iqbal-6b0426332"><img src="https://raw.githubusercontent.com/maarijiqbal/maarij-iqbal-portfolio/main/docs/assets/profile-ui/button-linkedin.svg" alt="Connect with me on LinkedIn" width="420" /></a>
+<a href="https://maarijiqbal.github.io/maarij-iqbal-portfolio/#projects"><img src="https://raw.githubusercontent.com/maarijiqbal/maarij-iqbal-portfolio/main/docs/assets/profile-ui/button-projects.svg" alt="Browse featured projects" width="420" /></a>
 
 <br/>
 
@@ -60,15 +60,15 @@ Graphic assets live in the separate portfolio repository.
 
 <div align="center">
 
-<a href="https://github.com/L1F24BSCS0236/Study-Mate-AI-App"><img src="https://raw.githubusercontent.com/L1F24BSCS0236/maarij-iqbal-portfolio/main/docs/assets/profile-ui/project-studymate.svg" alt="StudyMate AI, Android study companion with Gemini AI" width="855" /></a>
+<a href="https://github.com/maarijiqbal/Study-Mate-AI-App"><img src="https://raw.githubusercontent.com/maarijiqbal/maarij-iqbal-portfolio/main/docs/assets/profile-ui/project-studymate.svg" alt="StudyMate AI, Android study companion with Gemini AI" width="855" /></a>
 
 <br/>
 
-<a href="https://github.com/L1F24BSCS0236/School-student-record-management-app"><img src="https://raw.githubusercontent.com/L1F24BSCS0236/maarij-iqbal-portfolio/main/docs/assets/profile-ui/project-results.svg" alt="Smart Result Manager, student records and exam result app" width="855" /></a>
+<a href="https://github.com/maarijiqbal/School-student-record-management-app"><img src="https://raw.githubusercontent.com/maarijiqbal/maarij-iqbal-portfolio/main/docs/assets/profile-ui/project-results.svg" alt="Smart Result Manager, student records and exam result app" width="855" /></a>
 
 <br/>
 
-<a href="https://github.com/L1F24BSCS0236/Life-Care-pharmacy-app"><img src="https://raw.githubusercontent.com/L1F24BSCS0236/maarij-iqbal-portfolio/main/docs/assets/profile-ui/project-pharmacy.svg" alt="Life Care Pharmacy, React and TypeScript pharmacy management prototype" width="855" /></a>
+<a href="https://github.com/maarijiqbal/Life-Care-pharmacy-app"><img src="https://raw.githubusercontent.com/maarijiqbal/maarij-iqbal-portfolio/main/docs/assets/profile-ui/project-pharmacy.svg" alt="Life Care Pharmacy, React and TypeScript pharmacy management prototype" width="855" /></a>
 
 <br/>
 
@@ -83,12 +83,12 @@ Graphic assets live in the separate portfolio repository.
 
 <div align="center">
 
-<a href="https://coursera.org/verify/PMPDWAF1VI0P"><img src="https://raw.githubusercontent.com/L1F24BSCS0236/maarij-iqbal-portfolio/main/docs/assets/profile-ui/certificate-ai.svg" alt="AI For Everyone, DeepLearning.AI and Coursera, June 2025" width="416" /></a>
-<a href="https://coursera.org/verify/9TAWSCCCEK1R"><img src="https://raw.githubusercontent.com/L1F24BSCS0236/maarij-iqbal-portfolio/main/docs/assets/profile-ui/certificate-prompt.svg" alt="Prompt Engineering for ChatGPT, Vanderbilt University and Coursera, June 2025" width="416" /></a>
+<a href="https://coursera.org/verify/PMPDWAF1VI0P"><img src="https://raw.githubusercontent.com/maarijiqbal/maarij-iqbal-portfolio/main/docs/assets/profile-ui/certificate-ai.svg" alt="AI For Everyone, DeepLearning.AI and Coursera, June 2025" width="416" /></a>
+<a href="https://coursera.org/verify/9TAWSCCCEK1R"><img src="https://raw.githubusercontent.com/maarijiqbal/maarij-iqbal-portfolio/main/docs/assets/profile-ui/certificate-prompt.svg" alt="Prompt Engineering for ChatGPT, Vanderbilt University and Coursera, June 2025" width="416" /></a>
 
 <br/>
 
-<a href="https://l1f24bscs0236.github.io/maarij-iqbal-portfolio/#certifications"><img src="https://raw.githubusercontent.com/L1F24BSCS0236/maarij-iqbal-portfolio/main/docs/assets/profile-ui/certificate-linux.svg" alt="Linux Essentials, NDG and Cisco Networking Academy, October 2026" width="416" /></a>
+<a href="https://maarijiqbal.github.io/maarij-iqbal-portfolio/#certifications"><img src="https://raw.githubusercontent.com/maarijiqbal/maarij-iqbal-portfolio/main/docs/assets/profile-ui/certificate-linux.svg" alt="Linux Essentials, NDG and Cisco Networking Academy, October 2026" width="416" /></a>
 
 <br/>
 
@@ -119,8 +119,8 @@ I'm working toward a software-development internship and sharpening my skills in
 
 <div align="center">
 
-<a href="https://l1f24bscs0236.github.io/maarij-iqbal-portfolio/"><img src="https://raw.githubusercontent.com/L1F24BSCS0236/maarij-iqbal-portfolio/main/docs/assets/profile-ui/button-portfolio.svg" width="420" alt="Explore the complete developer portfolio" /></a>
-<a href="https://www.linkedin.com/in/maarij-iqbal-6b0426332"><img src="https://raw.githubusercontent.com/L1F24BSCS0236/maarij-iqbal-portfolio/main/docs/assets/profile-ui/button-linkedin.svg" width="420" alt="Connect on LinkedIn" /></a>
+<a href="https://maarijiqbal.github.io/maarij-iqbal-portfolio/"><img src="https://raw.githubusercontent.com/maarijiqbal/maarij-iqbal-portfolio/main/docs/assets/profile-ui/button-portfolio.svg" width="420" alt="Explore the complete developer portfolio" /></a>
+<a href="https://www.linkedin.com/in/maarij-iqbal-6b0426332"><img src="https://raw.githubusercontent.com/maarijiqbal/maarij-iqbal-portfolio/main/docs/assets/profile-ui/button-linkedin.svg" width="420" alt="Connect on LinkedIn" /></a>
 
 <br/><br/>
 
