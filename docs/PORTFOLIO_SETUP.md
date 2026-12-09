@@ -14,7 +14,7 @@ The site avoids exposing private contact information or claiming unverified cert
 
 **The repository is public, but adding site files is not the same as activating hosting.**
 
-1. Open the repository's [Pages settings](https://github.com/L1F24BSCS0236/maarij-iqbal-portfolio/settings/pages).
+1. Open the repository's [Pages settings](https://github.com/maarijiqbal/maarij-iqbal-portfolio/settings/pages).
 2. Under **Build and deployment**, select **Deploy from a branch**.
 3. Choose branch **\`main\`** and folder **\`/docs\`**.
 4. Click **Save**.
@@ -22,7 +22,7 @@ The site avoids exposing private contact information or claiming unverified cert
 
 Once Pages reports a successful deployment, the expected URL is:
 
-**https://l1f24bscs0236.github.io/maarij-iqbal-portfolio/**
+**https://maarijiqbal.github.io/maarij-iqbal-portfolio/**
 
 Do **not** place this address on LinkedIn until it loads the site successfully. Repository renames or a new user-site repository will affect the expected URL.
 
@@ -59,3 +59,7 @@ The supplied portrait, details of three completed certificates, and a one-page [
 - Add the correct public LinkedIn profile URL once confirmed.
 - Replace CSS mockups with privacy-safe screenshots only after validating each application.
 - Consider a dedicated \`username.github.io\` repository or a custom domain later if you want a shorter address.
+
+## Google search discovery
+
+Your GitHub username is now `maarijiqbal`. The portfolio page has SEO metadata, a canonical link and a [sitemap](sitemap.xml). For steps to request indexing on Google, see [SEO_SETUP.md](SEO_SETUP.md). Google indexing and search ranking are not guaranteed.
