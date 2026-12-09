@@ -13,6 +13,14 @@ async function checkPage(label, width, height) {
   assert.match(await page.title(), /Maarij Iqbal/);
   assert.equal(await page.locator(".project-card:visible").count(), 3);
   assert.equal(await page.locator("h1").count(), 1);
+  assert.deepEqual(
+    await page.locator(".hero-skills span").allTextContents(),
+    ["Python", "SQL", "Artificial Intelligence", "C++", "C"],
+    "Core skills should be visible and accurately labeled"
+  );
+  assert.equal(await page.locator("#resume").count(), 1, "Résumé section must exist");
+  assert.equal(await page.locator(".portrait-badge").count(), 1, "Portrait placeholder or photo must exist");
+  assert.ok(await page.locator("#certifications .credentials-card").count() >= 2, "Coursera and NDG certificate cards must exist");
 
   await page.getByRole("button", { name: /Web/ }).click();
   assert.equal(await page.locator(".project-card:visible").count(), 1);
