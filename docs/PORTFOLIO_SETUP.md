@@ -51,7 +51,7 @@ Automated checks are defined in \`.github/workflows/portfolio-qa.yml\`. They req
 
 ## Add your documents and profile picture
 
-The website now has ready-to-fill sections for a profile photograph, résumé and Coursera / NDG Linux Essentials credentials. Follow the [asset upload guide](ASSET_UPLOAD_GUIDE.md) after the files have been provided. Do not upload personal identity details or private contact information to a public Pages folder unintentionally.
+The supplied portrait and the details for three Coursera / Linux certificates have now been added. The **résumé upload is still pending**. The original certificate PDFs are not in the public website folder; credential links and metadata are shown instead. See the [asset upload guide](ASSET_UPLOAD_GUIDE.md) for provenance and privacy guidance.
 
 ## Future updates
 
