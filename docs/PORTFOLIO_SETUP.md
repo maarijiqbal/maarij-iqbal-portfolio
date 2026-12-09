@@ -51,7 +51,7 @@ Automated checks are defined in \`.github/workflows/portfolio-qa.yml\`. They req
 
 ## Add your documents and profile picture
 
-The supplied portrait and the details for three Coursera / Linux certificates have now been added. The **résumé upload is still pending**. The original certificate PDFs are not in the public website folder; credential links and metadata are shown instead. See the [asset upload guide](ASSET_UPLOAD_GUIDE.md) for provenance and privacy guidance.
+The supplied portrait, details of three completed certificates, and a one-page [ATS-friendly public résumé](assets/maarij-iqbal-resume.pdf) are now in the public site. The résumé was generated from the uploaded source document and omits the phone number for privacy. It can be rebuilt from [the generator](../scripts/build_resume.py); its publishing workflow lives in [GitHub Actions](../.github/workflows/publish-resume.yml). The original certificate PDFs are not in the public website folder. See the [asset guide](ASSET_UPLOAD_GUIDE.md).
 
 ## Future updates
 
