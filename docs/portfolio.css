@@ -399,3 +399,131 @@ strong { color: var(--text); }
 .resume-download:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(83, 211, 173, .20); }
 .resume-download span { font-size: 18px; line-height: 1; }
 .resume-disclaimer { margin: 11px 0 0 !important; font-size: 10px !important; color: var(--quiet) !important; line-height: 1.5 !important; }
+
+
+/* 2026 portfolio refresh: premium MI identity, portrait showcase and grounded metrics.
+   No looping zoom, scale, orbit, or floating animation in the hero. */
+.brand { gap: 13px; flex-shrink: 0; }
+.brand-logo { display: block; width: 47px; height: 47px; border-radius: 15px; flex: 0 0 47px; }
+.brand-text { display: flex; flex-direction: column; font-size: 14px; font-weight: 800; letter-spacing: -.02em; line-height: 1.25; text-transform: none; }
+.brand-text strong { font-weight: 850; }
+.brand-text span { color: var(--accent); }
+.brand-text small { font-size: 9px; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; margin-top: 3px; color: var(--quiet); }
+.hero { padding-top: 92px; padding-bottom: 78px; min-height: 675px; grid-template-columns: minmax(0,1.14fr) minmax(0,.96fr); gap: 5%; }
+.hero h1 { font-size: clamp(45px, 5.5vw, 75px); margin-bottom: 15px; letter-spacing: -.062em; }
+.hero-role { color: var(--text); font-size: clamp(15px, 1.65vw, 18px); font-weight: 680; margin: 0 0 19px; letter-spacing: -.015em; }
+.hero-role span { color: var(--accent); margin: 0 3px; }
+.hero-description { font-size: 15px; line-height: 1.75; margin-bottom: 23px; max-width: 560px; }
+.hero-skills { margin: 0 0 24px; }
+.hero-buttons .button { min-height: 49px; gap: 16px; }
+.button-ghost { padding-inline: 13px; border: 1px solid transparent; background: transparent; color: var(--muted); }
+.button-ghost span { color: var(--accent); }
+.button-ghost:hover { color: var(--text); }
+.hero-bottom { margin-top: 37px; }
+.hero-visual { display: grid; place-items: center; min-height: 520px; isolation: isolate; }
+.portrait-stage { position: relative; width: 100%; max-width: 474px; height: 505px; isolation: isolate; }
+.portrait-backdrop {
+  position: absolute; z-index: -1; inset: 22px 0 10px 36px; border-radius: 52px 52px 42px 42px;
+  background: radial-gradient(ellipse 70% 65% at 40% 28%, rgba(80, 239, 192, .30), transparent 80%),
+              linear-gradient(146deg, #154d5b 0%, #0a263e 47%, #1d2448 100%);
+  transform: rotate(5deg);
+  border: 1px solid rgba(126, 246, 214, .23);
+}
+.portrait-frame {
+  position: absolute; inset: 8px 25px 42px 8px; border: 1px solid rgba(137, 248, 221, .42);
+  padding: 8px; border-radius: 27px; background: #13283c; overflow: hidden;
+  box-shadow: 0 35px 90px rgba(0,0,0,.28), 0 0 85px rgba(43, 215, 182, .085);
+}
+.hero-portrait { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; border-radius: 19px; transform: none !important; }
+.portrait-identity {
+  position: absolute; left: 25px; right: 47px; bottom: 51px; padding: 29px 23px 14px;
+  border-radius: 0 0 19px 19px; color: #f2f9ff;
+  background: linear-gradient(0deg, rgba(5,13,24,.90), rgba(8,20,35,.64) 55%, transparent);
+  display: flex; flex-direction: column; gap: 5px;
+}
+.portrait-name { font-size: 12px; font-weight: 850; letter-spacing: .13em; line-height: 1.3; }
+.portrait-detail { color: #a8cdd4; font-size: 11px; letter-spacing: .04em; }
+.portrait-status {
+  position: absolute; top: -6px; left: -17px; z-index: 3; display: flex; align-items: center;
+  gap: 9px; padding: 11px 15px; border-radius: 12px; color: #e2fff3; background: #0e3240;
+  border: 1px solid rgba(108,241,200,.57); box-shadow: 0 13px 40px rgba(0,0,0,.24);
+  font-size: 10px; font-weight: 820; letter-spacing: .095em;
+}
+.status-indicator { width: 7px; height: 7px; border-radius: 50%; background: #80f4c8; box-shadow: 0 0 0 4px rgba(120,241,207,.12); }
+.portrait-floating {
+  position: absolute; right: -16px; bottom: 4px; z-index: 3; border: 1px solid rgba(145,232,214,.43);
+  background: #132a3f; border-radius: 16px; padding: 14px 19px;
+  box-shadow: 0 17px 35px rgba(0,0,0,.24); display: flex; flex-direction: column; gap: 2px;
+}
+.portrait-floating strong { color: #83f4d2; font-size: 18px; letter-spacing: -.02em; white-space: nowrap; }
+.portrait-floating span { color: #bdd5e1; font-size: 9px; letter-spacing: .13em; font-weight: 760; }
+.metrics { gap: 26px; margin-bottom: 96px; }
+.metric { flex: 1 1 0; min-width: 0; }
+.metric strong { font-size: 37px; white-space: nowrap; }
+.metric strong span { font-size: .42em; vertical-align: baseline; margin-left: 3px; color: var(--accent); }
+.metric > span { max-width: none; }
+.metric > span small { font-size: 10px; font-weight: 550; letter-spacing: .02em; color: var(--muted); }
+.metric-end { flex: 0 0 auto; }
+.portfolio .project-art { background: linear-gradient(145deg,#193e4b,#192548 75%); }
+.portfolio-art-window {
+  width: 80%; max-width: 315px; background: #14243c; color: #ebf5ff; border-radius: 14px;
+  overflow: hidden; border: 1px solid rgba(164,231,222,.36);
+  box-shadow: 0 16px 40px rgba(0,0,0,.25); transform: rotate(-3deg);
+}
+.portfolio-art-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 13px; font-size: 9px; color: #9bbcd4; background: #0f2133; }
+.portfolio-art-dots { color: #75e7c7; font-size: 10px; letter-spacing: .08em; }
+.portfolio-art-body { display: flex; align-items: center; gap: 14px; padding: 25px 18px; }
+.portfolio-art-body > div { display: flex; flex-direction: column; gap: 4px; }
+.portfolio-art-body b { font-size: 18px; letter-spacing: -.04em; }
+.portfolio-art-body span { font-size: 11px; color: #9cbfd0; }
+.portfolio-art-cta { display: flex; justify-content: space-around; padding: 10px 12px; border-top: 1px solid rgba(172,222,228,.12); color: #9deed4; font-size: 9px; letter-spacing: .06em; font-weight: 700; }
+.footer-logo img { display: block; border-radius: 12px; }
+
+/* No auto zoom or looping hero movement; preserve hover button affordances. */
+.pulse-dot, .orbit, .floating-chip, .signal b { animation: none !important; }
+.portrait-stage, .portrait-frame, .hero-portrait, .portrait-backdrop,
+.portrait-status, .portrait-floating, .brand-logo { animation: none !important; transition: none !important; }
+
+@media (max-width: 1120px) {
+  .hero { gap: 4%; }
+  .brand-text { font-size: 12px; }
+}
+@media (max-width: 930px) {
+  .hero { padding-top: 72px; padding-bottom: 65px; }
+  .hero-visual { min-height: 490px; }
+  .project-grid .project-card:last-child { grid-column: auto; max-width: none; }
+  .metrics { margin-bottom: 75px; }
+}
+@media (max-width: 760px) {
+  .hero { padding-top: 60px; }
+  .hero-visual { min-height: 465px; }
+  .portrait-stage { height: 450px; max-width: 440px; }
+  .portrait-frame { inset: 12px 20px 37px 12px; }
+  .portrait-identity { left: 29px; right: 37px; bottom: 46px; }
+  .metric { width: 30%; flex: 1 1 29%; }
+  .metric strong { font-size: 30px; }
+}
+@media (max-width: 550px) {
+  .brand-logo { width: 42px; height: 42px; flex-basis: 42px; }
+  .brand-text { font-size: 12px; }
+  .brand-text small { font-size: 8px; }
+  .hero h1 { font-size: clamp(39px, 9.7vw, 54px); }
+  .hero-role { font-size: 14px; }
+  .hero-visual { min-height: 390px; }
+  .portrait-stage { height: 385px; max-width: 360px; }
+  .portrait-frame { inset: 10px 19px 35px 10px; padding: 6px; border-radius: 23px; }
+  .portrait-frame img { border-radius: 16px; }
+  .portrait-backdrop { inset: 22px 2px 8px 34px; }
+  .portrait-status { left: 0; top: -6px; padding: 9px 11px; font-size: 8px; }
+  .portrait-identity { left: 24px; right: 32px; bottom: 44px; padding: 25px 14px 11px; }
+  .portrait-name { font-size: 10px; }
+  .portrait-floating { right: 0; bottom: 1px; padding: 10px 13px; border-radius: 12px; }
+  .portrait-floating strong { font-size: 15px; }
+  .portrait-floating span { font-size: 8px; }
+  .metrics { justify-content: space-around; gap: 5px; }
+  .metric { width: 31%; flex: 1 1 31%; text-align: center; padding: 24px 2px; }
+  .metric strong { font-size: 26px; }
+  .metric strong span { font-size: .4em; }
+  .metric > span { font-size: 9px; }
+  .portfolio-art-body { padding: 20px 13px; }
+}
