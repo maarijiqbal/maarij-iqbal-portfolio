@@ -80,7 +80,7 @@
 
 <br/>
 
-<a href="https://maarijiqbal.github.io/maarij-iqbal-portfolio/#certifications"><img src="https://raw.githubusercontent.com/maarijiqbal/maarij-iqbal-portfolio/main/docs/assets/profile-ui/certificate-linux.svg" alt="Linux Essentials, NDG and Cisco Networking Academy, October 2026" width="416" /></a>
+<a href="https://www.netacad.com/recognitions/verify/80d3bb0b-646e-43d7-825f-685e7dd27dbd"><img src="https://raw.githubusercontent.com/maarijiqbal/maarij-iqbal-portfolio/main/docs/assets/profile-ui/certificate-linux.svg" alt="Verify Linux Essentials course completion certificate issued to Maarij Iqbal by Cisco Networking Academy, 11 October 2026" width="416" /></a>
 
 <br/>
 
@@ -88,7 +88,7 @@
 
 
 <div align="center">
-<sub>Credential names and dates reflect the supplied certificates. Coursera verification links are printed on those documents.</sub>
+<sub>Credential names and dates reflect the supplied certificates. The Linux Essentials card links to the exact Cisco verification URL from the certificate QR code.</sub>
 </div>
 
 ## ✦ Tools I work with
