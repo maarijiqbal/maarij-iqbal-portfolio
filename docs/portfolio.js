@@ -139,6 +139,17 @@
       });
     }
 
+    // Troubleshooting: use FormSubmit's documented plain POST workflow.
+    // It bypasses our AJAX handler and displays FormSubmit's own activation/error page.
+    const directSubmitButton = document.getElementById("contact-direct-submit");
+    if (directSubmitButton) {
+      directSubmitButton.addEventListener("click", () => {
+        if (!contactForm.reportValidity()) return;
+        showContactStatus("Opening FormSubmit's confirmation page. If your email is not activated, follow its instructions.", "pending");
+        HTMLFormElement.prototype.submit.call(contactForm);
+      });
+    }
+
     contactForm.addEventListener("submit", async event => {
       if (!window.fetch || !window.FormData) return;
       event.preventDefault();
