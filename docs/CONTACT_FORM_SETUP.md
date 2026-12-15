@@ -25,10 +25,13 @@ These steps require access to the owner's email inbox. Updating GitHub alone can
 
 1. Make sure you can receive mail at the exact recipient configured in both form endpoints: **maarijiqbal40@gmail.com**. Send yourself a normal email from another account to rule out a Gmail delivery problem.
 2. In Gmail, search **in:anywhere FormSubmit** (this includes Spam and Trash), and check Promotions and Updates. Find the FormSubmit **Activate Form** email and click its activation link.
-3. If there is no activation message, submit another test from the [live website](https://maarijiqbal.github.io/maarij-iqbal-portfolio/#contact). FormSubmit states that unconfirmed forms trigger an activation message when submissions arrive.
+3. If there is no activation message, fill in the [live contact form](https://maarijiqbal.github.io/maarij-iqbal-portfolio/#contact) and click **Try FormSubmit's direct form** underneath Send Message. This sends the entered details using FormSubmit's standard HTML POST instead of the AJAX request, and takes you to FormSubmit's own response page. Follow any activation instructions you see there. FormSubmit states that unconfirmed forms trigger an activation message when submissions arrive.
 4. If you activated already, check Spam and Gmail filters and submit another test. If nothing appears, contact [FormSubmit support](https://formsubmit.co/support) and include your website address and timestamp, but do **not** share account passwords.
 5. A new **Open message in your email app** fallback lets visitors compose the same form message through their own configured email application. A draft is *not* sent until the visitor clicks Send inside their email app.
 6. If delivery remains unreliable, set up a dedicated form service under an account you control (Formspree/Web3Forms/EmailJS) and replace the current endpoint only after you have its verified form ID or access key.
+
+
+**Important:** The direct-form option sends a real submission and navigates to FormSubmit's page. The normal **Send Message** button retains the on-page AJAX form. Neither method can bypass the recipient's required one-time activation.
 
 Provider help: [FormSubmit FAQ](https://formsubmit.co/help).
 
