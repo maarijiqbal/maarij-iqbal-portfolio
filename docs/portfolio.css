@@ -749,3 +749,17 @@ body{background:#041116;color:var(--text);overflow-x:clip}
  html{scroll-behavior:auto}
  .hero-reference .hero-buttons .button,.header-cta,.hero-extra-actions a,.navigation .nav-link{transition:none!important}
 }
+
+/* Balanced project grid and mobile portrait polish */
+@media(min-width:801px){
+  .project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px}
+  .project-grid .project-card:last-child{grid-column:auto;max-width:none}
+  .project-art{height:250px}
+}
+@media(max-width:900px){
+  .hero-portrait-scene{
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 7%,#000 100%);
+    mask-image:linear-gradient(to bottom,transparent 0%,#000 7%,#000 100%);
+  }
+}
+.footer-logo img{width:64px;height:36px;object-fit:contain}
