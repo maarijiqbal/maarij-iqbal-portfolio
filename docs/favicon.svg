@@ -1,7 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
-<title id="title">M. Maarij Iqbal</title>
-<rect width="64" height="64" rx="17" fill="#112235"/>
-<rect x="2" y="2" width="60" height="60" rx="15" fill="none" stroke="#6be9c8" stroke-opacity=".4" stroke-width="2"/>
-<text x="14" y="46" font-family="Arial, sans-serif" font-size="43" font-weight="800" fill="#eff9f8">m</text>
-<circle cx="50" cy="43" r="5" fill="#73f0cf"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" role="img" aria-labelledby="title desc">
+<title id="title">MI | Maarij Iqbal</title><desc id="desc">Geometric MI monogram in midnight navy and mint green</desc>
+<defs><linearGradient id="frame" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#192e47"/><stop offset="1" stop-color="#0b1729"/></linearGradient><linearGradient id="mint" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6ff5d1"/><stop offset="1" stop-color="#1ec5be"/></linearGradient></defs>
+<rect x="1.2" y="1.2" width="69.6" height="69.6" rx="19" fill="url(#frame)" stroke="#76f2d0" stroke-opacity=".4" stroke-width="1.5"/>
+<path d="M13 50V22l14 15 14-15v28" fill="none" stroke="#f3f8ff" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="bevel"/>
+<path d="M54 22v28" stroke="url(#mint)" stroke-width="7" stroke-linecap="square"/>
+<path d="M14 58h40" stroke="#64dfc0" stroke-opacity=".45" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="54" cy="14" r="3.2" fill="#73f7d4"/>
 </svg>
