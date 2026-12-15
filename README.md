@@ -103,6 +103,10 @@
 
 ---
 
+## Portfolio highlights
+
+The website now shows a **3.55 / 4.00 CGPA**, **3 featured application projects**, and **3 completed certificates**. It uses a custom **MI monogram and matching favicon**, an enhanced portrait presentation, and **no automatic zooming/pulsing in the hero graphic**. Gentle hover interactions remain.
+
 ## About this repository
 
 This is the official **Maarij Iqbal Portfolio** for **Muhammad Maarij Iqbal** (GitHub: **@maarijiqbal**). It contains the source for my personal developer website. The production website is built with **HTML, CSS and JavaScript** (no external JavaScript dependencies) and published through GitHub Pages.
