@@ -146,6 +146,15 @@ async function checkPage(label, width, height) {
   assert.equal(await contactForm.locator("#contact-form-status").evaluate(el => el.classList.contains("is-error")),true);
   assert.equal(await contactForm.locator("#contact-submit").isEnabled(),true);
   assert.equal(await page.locator("#contact-mailto-button").isEnabled(), true);
+  assert.equal(await page.locator("#contact-direct-submit").count(), 1, "Standard FormSubmit retry button must exist");
+  await page.evaluate(() => {
+    window.__nativeFormSubmitted = false;
+    HTMLFormElement.prototype.submit = function () {
+      window.__nativeFormSubmitted = this.id === "contact-form";
+    };
+  });
+  await page.locator("#contact-direct-submit").click();
+  assert.equal(await page.evaluate(() => window.__nativeFormSubmitted), true, "Direct retry should use the native HTML POST, not AJAX");
   // No test submits anything to the real FormSubmit service.
 
   // Fixed dark theme is intentional: it matches the selected design mockup.
