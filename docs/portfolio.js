@@ -97,4 +97,101 @@
     }, {rootMargin:"-17% 0px -62% 0px",threshold:[0,.1,.3,.6]});
     trackedSections.forEach(section => observer.observe(section));
   }
+
+  // Contact form: progressively enhanced FormSubmit email delivery.
+  // The ordinary HTML form action remains a fallback when JavaScript is unavailable.
+  const contactForm = document.getElementById("contact-form");
+  if (contactForm) {
+    const submitButton = document.getElementById("contact-submit");
+    const submitLabel = contactForm.querySelector(".contact-submit-label");
+    const status = document.getElementById("contact-form-status");
+    const initialLabel = submitLabel ? submitLabel.textContent : "Send Message";
+
+    const showContactStatus = (message, kind) => {
+      if (!status) return;
+      status.textContent = message;
+      status.classList.toggle("is-error", kind === "error");
+      status.classList.toggle("is-pending", kind === "pending");
+    };
+
+    contactForm.addEventListener("input", () => {
+      if (status && (status.classList.contains("is-error") || status.classList.contains("is-pending"))) {
+        showContactStatus("", "");
+      }
+    });
+
+    contactForm.addEventListener("submit", async event => {
+      if (!window.fetch || !window.FormData) return;
+      event.preventDefault();
+      if (!contactForm.reportValidity() || (submitButton && submitButton.disabled)) return;
+
+      const data = Object.fromEntries(new FormData(contactForm).entries());
+      // A hidden honeypot blocks basic automated spam without burdening real visitors.
+      if (data._honey) {
+        contactForm.reset();
+        return;
+      }
+
+      if (submitButton) submitButton.disabled = true;
+      if (submitLabel) submitLabel.textContent = "Sending...";
+      showContactStatus("Sending your message securely to the contact service...", "pending");
+
+      const controller = typeof AbortController === "function" ? new AbortController() : null;
+      const timeout = controller ? window.setTimeout(() => controller.abort(), 18000) : null;
+      try {
+        const response = await fetch("https://formsubmit.co/ajax/maarijiqbal40@gmail.com", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(data),
+          ...(controller ? { signal: controller.signal } : {})
+        });
+        const result = await response.json();
+        // FormSubmit returns success as the strings "true" or "false".
+        // The "false" string is truthy, so check explicitly to avoid false success.
+        const accepted = response.ok && (result.success === "true" || result.success === true);
+        if (accepted) {
+          contactForm.reset();
+          showContactStatus("Your message was submitted successfully. Thanks for reaching out!", "success");
+        } else if (/activat|confirm.*email|verify.*email/i.test(String(result?.message ?? ""))) {
+          showContactStatus("Email delivery is awaiting activation. Please contact me on LinkedIn for now.", "error");
+        } else {
+          showContactStatus("Sorry, your message could not be sent. Please try again or reach me on LinkedIn.", "error");
+        }
+      } catch {
+        showContactStatus("Connection issue — your message was not confirmed as sent. Please try again or reach me on LinkedIn.", "error");
+      } finally {
+        if (timeout !== null) window.clearTimeout(timeout);
+        if (submitButton) submitButton.disabled = false;
+        if (submitLabel) submitLabel.textContent = initialLabel;
+      }
+    });
+  }
+
+  // Subtle one-time entrance transitions on scroll. Never animate portrait scale.
+  const prefersReducedMotion = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!prefersReducedMotion && "IntersectionObserver" in window) {
+    const revealElements = [...document.querySelectorAll(
+      "#about .about-layout > *, #projects .section-heading-row > *, " +
+      "#projects .project-card, #skills .skills-layout > *, #skills .skill-group, " +
+      "#certifications .credentials-layout > *, #certifications .credentials-card, " +
+      "#contact .contact-intro, #contact .contact-form"
+    )];
+
+    // Give the browser a moment to paint before playing transitions once.
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        revealObserver.unobserve(entry.target);
+      });
+    }, { rootMargin: "0px 0px -32px 0px", threshold: 0.07 });
+
+    revealElements.forEach((element, index) => {
+      element.classList.add("reveal-item");
+      element.style.setProperty("--reveal-delay", String(index % 3 * 65) + "ms");
+      revealObserver.observe(element);
+    });
+    root.classList.add("motion-ready");
+  }
 })();
