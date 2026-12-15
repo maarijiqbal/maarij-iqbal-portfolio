@@ -28,6 +28,13 @@ async function checkPage(label, width, height) {
   assert.equal((await page.content()).includes("L1F24BSCS0236"), false, "Old GitHub username should not occur in site HTML");
   assert.equal(await page.locator(".project-card:visible").count(), 4);
   assert.equal(await page.locator("h1").count(), 1);
+  assert.equal(await page.locator(".portfolio-highlights .highlight-card").count(), 3, "CGPA, featured projects, and certificate statistics must be visible");
+  assert.match(await page.locator(".portfolio-highlights").innerText(), /3\.55/);
+  assert.match(await page.locator(".portfolio-highlights").innerText(), /Application projects/);
+  assert.equal(await page.locator(".brand-logo svg").count(), 1, "Professional MI brand logo must render");
+  const motion = await page.locator(".hero-visual").evaluate(el => getComputedStyle(el).animationName);
+  assert.equal(motion, "none", "Hero must not animate automatically");
+
   assert.equal(await page.locator(".brand-logo").count(), 1, "Monogram logo must appear in navigation");
   assert.match(await page.locator(".metrics").innerText(), /3\.55/);
   assert.match(await page.locator(".metrics").innerText(), /04/);
