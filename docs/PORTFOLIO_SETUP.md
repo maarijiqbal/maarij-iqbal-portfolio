@@ -3,12 +3,12 @@
 This dedicated portfolio repository includes the source of **M. Maarij Iqbal's personal portfolio** in the root of the \`docs/\` directory:
 
 - \`docs/index.html\` — semantic website with real featured project links
-- \`docs/portfolio.css\` — responsive layout, dark/light theme and motion
-- \`docs/portfolio.js\` — theme switcher, mobile navigation and filters
+- \`docs/portfolio.css\` — responsive dark-teal design, contact form styling and accessible one-time motion
+- \`docs/portfolio.js\` — mobile navigation, project filters, email form submission and one-time section reveals
 - \`docs/favicon.svg\` — site icon
 - \`docs/tests/portfolio-smoke.mjs\` — Playwright desktop/mobile checks
 
-The site avoids exposing private contact information or claiming unverified certificates or production-ready apps.
+The site presents verified source links and completed-course details without claiming that academic prototypes are production-ready. The public email address is now intentionally used for portfolio inquiries.
 
 ## Publish through GitHub Pages (repository owner action)
 
@@ -45,7 +45,7 @@ cd docs
 python -m http.server 8000
 \`\`\`
 
-Open http://localhost:8000 and check desktop/mobile widths. The site has no external JavaScript dependencies or tracking.
+Open http://localhost:8000 and check desktop/mobile widths. The site has no external JavaScript libraries or analytics. Contact messages are sent to a third-party form forwarding service, FormSubmit.co; see [Contact form setup](CONTACT_FORM_SETUP.md) for email activation and privacy details.
 
 Automated checks are defined in \`.github/workflows/portfolio-qa.yml\`. They require GitHub Actions to be enabled for the repository.
 
@@ -53,10 +53,15 @@ Automated checks are defined in \`.github/workflows/portfolio-qa.yml\`. They req
 
 The supplied portrait, details of three completed certificates, and a one-page [ATS-friendly public résumé](assets/maarij-iqbal-resume.pdf) are now in the public site. The résumé was generated from the uploaded source document and omits the phone number for privacy. It can be rebuilt from [the generator](../scripts/build_resume.py); its publishing workflow lives in [GitHub Actions](../.github/workflows/publish-resume.yml). The original certificate PDFs are not in the public website folder. See the [asset guide](ASSET_UPLOAD_GUIDE.md).
 
+## Contact form and LinkedIn
+
+The site now has an accessible three-field **Name / Email / Message** contact form, an AJAX submission status, a normal HTML form fallback, and clear links to [LinkedIn](https://www.linkedin.com/in/maarij-iqbal-6b0426332) in the hero, contact section and footer.
+
+**Required owner action:** Open the published form and submit one real test message, then follow the FormSubmit verification email to activate forwarding to `maarijiqbal40@gmail.com`. Submit a second test to confirm inbox delivery. No automated browser test can verify receipt of email. The complete procedure is in [CONTACT_FORM_SETUP.md](CONTACT_FORM_SETUP.md).
+
 ## Future updates
 
-- Add verified credential titles, issuers, dates and verification links for Coursera and NDG Linux Essentials.
-- Add the correct public LinkedIn profile URL once confirmed.
+- Recheck certificate completion dates and verification links if the issuer updates its credential pages.
 - Replace CSS mockups with privacy-safe screenshots only after validating each application.
 - Consider a dedicated \`username.github.io\` repository or a custom domain later if you want a shorter address.
 
