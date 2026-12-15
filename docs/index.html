@@ -59,8 +59,8 @@
   }
   </script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="portfolio.css?v=form-fallback-20261215">
-  <script src="portfolio.js?v=form-fallback-20261215" defer></script>
+  <link rel="stylesheet" href="portfolio.css?v=formspree-20261215">
+  <script src="portfolio.js?v=formspree-20261215" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -333,14 +333,13 @@
           </div>
           <p class="contact-email-alternative">Prefer email? <a href="mailto:maarijiqbal40@gmail.com">maarijiqbal40@gmail.com</a></p>
         </div>
-        <form class="contact-form" id="contact-form" action="https://formsubmit.co/maarijiqbal40@gmail.com" method="POST" aria-labelledby="contact-form-title">
+        <form class="contact-form" id="contact-form" action="#contact" method="POST" data-formspree-endpoint="" aria-labelledby="contact-form-title">
           <span class="form-eyebrow"><span class="form-status-dot" aria-hidden="true"></span> GET IN TOUCH</span>
           <h3 id="contact-form-title">Send me a message</h3>
           <p class="form-description">Share a project idea, opportunity, or question. Leave your email so I can reply.</p>
-          <input type="hidden" name="_subject" value="New message from Maarij Iqbal Portfolio">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_url" value="https://maarijiqbal.github.io/maarij-iqbal-portfolio/#contact">
-          <div class="form-honeypot" aria-hidden="true"><label for="contact-company">Leave this field empty</label><input id="contact-company" name="_honey" type="text" autocomplete="off" tabindex="-1"></div>
+          <input type="hidden" name="subject" value="Portfolio inquiry from {{ name }}">
+          <input type="hidden" name="source" value="Maarij Iqbal Portfolio">
+          <div class="form-honeypot" aria-hidden="true"><label for="contact-company">Leave this field empty</label><input id="contact-company" name="_gotcha" type="text" autocomplete="off" tabindex="-1"></div>
           <div class="contact-form-fields">
             <div class="form-field">
               <label for="contact-name">Your name <span aria-hidden="true">*</span></label>
@@ -357,13 +356,13 @@
           </div>
           <button class="contact-submit" id="contact-submit" type="submit"><span class="contact-submit-label">Send Message</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg></button>
           <p class="contact-form-status" id="contact-form-status" role="status" aria-live="polite" aria-atomic="true"></p>
-          <div class="contact-delivery-fallback">
-            <span>Message not arriving?</span>
-            <button type="button" class="contact-mailto-button" id="contact-direct-submit">Try FormSubmit's direct form <span aria-hidden="true">↗</span></button>
-            <button type="button" class="contact-mailto-button" id="contact-mailto-button">Open message in your email app <span aria-hidden="true">↗</span></button>
-            <small>The direct option opens FormSubmit's confirmation or activation page.</small>
+          <div class="contact-delivery-fallback" id="contact-delivery-fallback">
+            <span id="contact-delivery-note">Email forwarding is being connected. Send Message currently prepares a draft in your email app.</span>
+            <button type="button" class="contact-mailto-button" id="contact-mailto-button">Use my email app <span aria-hidden="true">↗</span></button>
+            <small>You'll need to press Send in your email app. No message is sent automatically until Formspree is configured.</small>
           </div>
-          <p class="contact-form-privacy">Form submissions are handled by FormSubmit. Email-app messages are sent only after you press Send in your email app. Please don't include confidential information.</p>
+          <p class="contact-form-privacy">Contact messages will be processed by Formspree when connected. Do not include passwords or confidential information.</p>
+          <noscript><p class="contact-form-privacy">JavaScript is needed for this form while email forwarding is being set up. Please <a href="mailto:maarijiqbal40@gmail.com">email me directly</a>.</p></noscript>
         </form>
       </div>
     </section>
