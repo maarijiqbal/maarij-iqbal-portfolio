@@ -59,8 +59,8 @@
   }
   </script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="portfolio.css?v=formspree-native-20261215">
-  <script src="portfolio.js?v=formspree-native-20261215" defer></script>
+  <link rel="stylesheet" href="portfolio.css?v=contact-popup-20261215">
+  <script src="portfolio.js?v=contact-popup-20261215" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -357,15 +357,26 @@
           <button class="contact-submit" id="contact-submit" type="submit"><span class="contact-submit-label">Send Message</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg></button>
           <p class="contact-form-status" id="contact-form-status" role="status" aria-live="polite" aria-atomic="true"></p>
           <div class="contact-delivery-fallback" id="contact-delivery-fallback">
-            <span id="contact-delivery-note">Send Message opens Formspree's own confirmation or error page. Prefer your email app?</span>
+            <span id="contact-delivery-note">Anyone with a valid email address can contact me. Prefer using your email app?</span>
             <button type="button" class="contact-mailto-button" id="contact-mailto-button">Use my email app <span aria-hidden="true">↗</span></button>
-            <small>You will leave this page after a form submission. The email-app option creates a draft that must be sent separately.</small>
+            <small>You'll see a confirmation pop-up after Formspree accepts your message. The email-app option opens a draft you must send yourself.</small>
           </div>
           <p class="contact-form-privacy">Messages submitted through this form are processed by Formspree. Please do not include confidential information.</p>
           <noscript><p class="contact-form-privacy">This form submits through Formspree. Alternatively, <a href="mailto:maarijiqbal40@gmail.com">send an email directly</a>.</p></noscript>
         </form>
       </div>
     </section>
+    <dialog class="contact-success-dialog" id="contact-success-dialog" aria-labelledby="contact-success-title" aria-describedby="contact-success-description">
+      <div class="contact-success-content">
+        <div class="contact-success-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg>
+        </div>
+        <span class="contact-success-eyebrow">MESSAGE SUBMITTED</span>
+        <h3 id="contact-success-title">Message sent successfully!</h3>
+        <p id="contact-success-description">Thanks for reaching out. Your message has been accepted through the contact form.</p>
+        <button type="button" class="contact-success-close" id="contact-success-close">Done <span aria-hidden="true">✓</span></button>
+      </div>
+    </dialog>
   </main>
   <footer class="footer shell">
     <div><a href="#home" class="footer-logo" aria-label="Maarij Iqbal, back to top"><img src="assets/mi-monogram.svg" alt="" width="38" height="38"></a><span>Designed to learn. Built to improve.</span></div>
