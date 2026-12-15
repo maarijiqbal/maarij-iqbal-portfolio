@@ -120,6 +120,25 @@
       }
     });
 
+    // Static-hosting fallback: a visitor may compose their message in their own email app.
+    // This does not send mail automatically and must never be reported as delivered.
+    const mailtoButton = document.getElementById("contact-mailto-button");
+    if (mailtoButton) {
+      mailtoButton.addEventListener("click", () => {
+        if (!contactForm.reportValidity()) return;
+        const name = String(contactForm.elements.namedItem("name")?.value ?? "").trim();
+        const senderEmail = String(contactForm.elements.namedItem("email")?.value ?? "").trim();
+        const message = String(contactForm.elements.namedItem("message")?.value ?? "").trim();
+        if (!name || !senderEmail || !message) return;
+        const subject = "Portfolio inquiry from " + name;
+        const body = "From: " + name + "\nReply-to: " + senderEmail + "\n\n" + message + "\n\nSent from the Maarij Iqbal portfolio contact page.";
+        const draft = "mailto:maarijiqbal40@gmail.com?subject=" +
+          encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+        showContactStatus("Your email app should open a draft. Please press Send in the email app to deliver it.", "pending");
+        window.location.href = draft;
+      });
+    }
+
     contactForm.addEventListener("submit", async event => {
       if (!window.fetch || !window.FormData) return;
       event.preventDefault();
@@ -151,7 +170,8 @@
         const accepted = response.ok && (result.success === "true" || result.success === true);
         if (accepted) {
           contactForm.reset();
-          showContactStatus("Your message was submitted successfully. Thanks for reaching out!", "success");
+          // An accepted request is NOT proof of delivery to the recipient's inbox.
+          showContactStatus("Your message was accepted by FormSubmit. Email delivery cannot be confirmed here. For urgent messages, please use LinkedIn or your email app.", "success");
         } else if (/activat|confirm.*email|verify.*email/i.test(String(result?.message ?? ""))) {
           showContactStatus("Email delivery is awaiting activation. Please contact me on LinkedIn for now.", "error");
         } else {
