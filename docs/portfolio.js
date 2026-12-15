@@ -108,6 +108,7 @@
     const status = document.getElementById("contact-form-status");
     const mailtoButton = document.getElementById("contact-mailto-button");
     const deliveryNote = document.getElementById("contact-delivery-note");
+    const privacyNote = contactForm.querySelector(".contact-form-privacy");
     const initialLabel = submitLabel ? submitLabel.textContent : "Send Message";
 
     function getFormspreeEndpoint() {
@@ -142,6 +143,8 @@
     if (getFormspreeEndpoint()) {
       contactForm.action = getFormspreeEndpoint();
       if (deliveryNote) deliveryNote.textContent = "Prefer sending with your email app instead?";
+      if (privacyNote) privacyNote.textContent =
+        "Contact messages are processed by Formspree. Do not include passwords or confidential information.";
     }
 
     contactForm.addEventListener("input", () => {
