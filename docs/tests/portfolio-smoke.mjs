@@ -100,12 +100,13 @@ async function checkPage(label, width, height) {
   // Formspree integration: no external submissions during automated QA.
   const contactForm = page.locator("#contact-form");
   assert.equal(await contactForm.count(), 1);
-  assert.equal(await contactForm.getAttribute("action"), "#contact");
-  assert.equal(await contactForm.getAttribute("data-formspree-endpoint"), "");
+  assert.equal(await contactForm.getAttribute("action"), "https://formspree.io/f/maejjzov");
+  assert.equal(await contactForm.getAttribute("data-formspree-endpoint"), "https://formspree.io/f/maejjzov");
   assert.equal(await page.locator("#contact-mailto-button").count(), 1);
   assert.equal(await page.locator("#contact-direct-submit").count(), 0);
   assert.equal(await contactForm.locator('[name="_gotcha"]').count(), 1);
   assert.equal(await contactForm.locator('[name="subject"]').count(), 1);
+  assert.equal(await contactForm.locator('[name="subject"]').inputValue(), "New portfolio contact message");
   for (const field of ["name", "email", "message"]) {
     assert.equal(await contactForm.locator('[name="' + field + '"]').count(), 1);
     assert.equal(await contactForm.locator('[name="' + field + '"]').getAttribute("required"), "");
@@ -115,8 +116,7 @@ async function checkPage(label, width, height) {
   await page.locator("#contact-mailto-button").click();
   assert.equal(await contactForm.locator("#contact-name").evaluate(el => el.validity.valueMissing), true);
 
-  // Simulate a valid endpoint supplied by the site owner.
-  await contactForm.evaluate(el => { el.dataset.formspreeEndpoint = "https://formspree.io/f/testportfolio123"; });
+  // Intercept outgoing requests. Tests must never submit to the real Formspree endpoint.
   await page.evaluate(() => {
     window.__contactRequests = [];
     window.fetch = async (url, options) => {
@@ -138,7 +138,7 @@ async function checkPage(label, width, height) {
     /Inbox delivery cannot be independently confirmed/);
   const requests = await page.evaluate(() => window.__contactRequests);
   assert.equal(requests.length,1);
-  assert.equal(requests[0].url,"https://formspree.io/f/testportfolio123");
+  assert.equal(requests[0].url,"https://formspree.io/f/maejjzov");
   assert.equal(requests[0].method,"POST");
   assert.equal(requests[0].accept,"application/json");
   assert.equal(requests[0].data.name,"Portfolio Test");
