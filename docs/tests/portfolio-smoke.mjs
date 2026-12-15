@@ -74,7 +74,8 @@ async function checkPage(label, width, height) {
   const linuxCardText = await page.locator("#linux-essentials-credential").innerText();
   assert.match(linuxCardText, /Completed the NDG Linux Essentials course through Cisco Networking Academy/);
   assert.doesNotMatch(linuxCardText, /Certificate ID|80d3bb0b|Issued to Maarij Iqbal/, "Do not display certificate ID or extra metadata on the card");
-  assert.equal(linuxCardText.replace(/\s+/g, " ").trim(), "Linux Essentials Completed the NDG Linux Essentials course through Cisco Networking Academy. Verify Linux Essentials certificate ↗", "Only title, description, and verification button should be visible");
+  assert.equal(linuxCardText.replace(/\s+/g, " ").trim(), "Linux Essentials Completed the NDG Linux Essentials course through Cisco Networking Academy. October 11, 2026 Verify Linux Essentials certificate ↗", "Only title, description, date, and verification button should be visible");
+  assert.equal(await page.locator('#linux-essentials-credential time[datetime="2026-10-11"]').count(), 1, "Linux Essentials completion date should match the certificate");
 
   assert.equal(await page.getByRole("heading", { name: "AI For Everyone" }).count(), 1);
   assert.equal(await page.getByRole("heading", { name: "Prompt Engineering for ChatGPT" }).count(), 1);
