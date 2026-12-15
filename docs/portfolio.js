@@ -12,29 +12,11 @@
 
   if (year) year.textContent = String(new Date().getFullYear());
 
-  function applyTheme(theme) {
-    const safeTheme = theme === "light" ? "light" : "dark";
-    root.dataset.theme = safeTheme;
-    if (themeSymbol) themeSymbol.textContent = safeTheme === "dark" ? "☼" : "☾";
-    if (themeButton) {
-      themeButton.setAttribute("aria-label", safeTheme === "dark" ? "Switch to light mode" : "Switch to dark mode");
-      themeButton.title = safeTheme === "dark" ? "Switch to light mode" : "Switch to dark mode";
-    }
-    const color = document.querySelector('meta[name="theme-color"]');
-    if (color) color.content = safeTheme === "dark" ? "#09111e" : "#f7f9fd";
-  }
-
-  let savedTheme = null;
-  try { savedTheme = localStorage.getItem("maarij-portfolio-theme"); } catch (_) {}
-  applyTheme(savedTheme === "light" ? "light" : "dark");
-
-  if (themeButton) {
-    themeButton.addEventListener("click", () => {
-      const next = root.dataset.theme === "light" ? "dark" : "light";
-      applyTheme(next);
-      try { localStorage.setItem("maarij-portfolio-theme", next); } catch (_) {}
-    });
-  }
+  // The requested reference design uses a consistent dark-teal palette.
+  // Do not restore earlier light-mode preferences over this redesigned homepage.
+  root.dataset.theme = "dark";
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) themeMeta.content = "#041116";
 
   function closeMenu() {
     if (!navigation || !menuButton) return;
@@ -90,4 +72,29 @@
     });
     announcement.textContent = visibleCount + (visibleCount === 1 ? " project shown." : " projects shown.");
   }));
+  // Highlight the current section without continuous effects or auto-zooming.
+  const navLinks = [...document.querySelectorAll(".navigation .nav-link")];
+  const trackedSections = [...document.querySelectorAll("main section[id]")].filter(section =>
+    navLinks.some(link => link.getAttribute("href") === "#" + section.id)
+  );
+  function markActive(id) {
+    navLinks.forEach(link => {
+      const active = link.getAttribute("href") === "#" + id;
+      link.classList.toggle("active", active);
+      if (active) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  navLinks.forEach(link => link.addEventListener("click", () => {
+    const id = link.getAttribute("href").slice(1);
+    markActive(id);
+  }));
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      const visible = entries.filter(entry => entry.isIntersecting)
+        .sort((a,b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) markActive(visible.target.id);
+    }, {rootMargin:"-17% 0px -62% 0px",threshold:[0,.1,.3,.6]});
+    trackedSections.forEach(section => observer.observe(section));
+  }
 })();
