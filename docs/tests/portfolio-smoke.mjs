@@ -26,8 +26,13 @@ async function checkPage(label, width, height) {
   const sitemap = await import("node:fs/promises").then(fs => fs.readFile("docs/sitemap.xml", "utf8"));
   assert.match(sitemap, /https:\/\/maarijiqbal\.github\.io\/maarij-iqbal-portfolio\//);
   assert.equal((await page.content()).includes("L1F24BSCS0236"), false, "Old GitHub username should not occur in site HTML");
-  assert.equal(await page.locator(".project-card:visible").count(), 3);
+  assert.equal(await page.locator(".project-card:visible").count(), 4);
   assert.equal(await page.locator("h1").count(), 1);
+  assert.equal(await page.locator(".brand-logo").count(), 1, "Monogram logo must appear in navigation");
+  assert.match(await page.locator(".metrics").innerText(), /3\.55/);
+  assert.match(await page.locator(".metrics").innerText(), /04/);
+  const portraitStyle = await page.locator(".hero-portrait").evaluate(el => getComputedStyle(el).animationName);
+  assert.equal(portraitStyle, "none", "Hero portrait should not auto-zoom or animate");
   assert.deepEqual(
     await page.locator(".hero-skills span").allTextContents(),
     ["Python", "SQL", "Artificial Intelligence", "C++", "C"],
@@ -39,9 +44,9 @@ async function checkPage(label, width, height) {
   assert.equal(await resumeLink.getAttribute("download"), "Muhammad_Maarij_Iqbal_Resume.pdf");
   const resumeFile = await import("node:fs/promises").then(fs => fs.readFile("docs/assets/maarij-iqbal-resume.pdf"));
   assert.ok(resumeFile.subarray(0, 5).toString() === "%PDF-", "Download must reference a PDF");
-  const portrait = page.locator(".portrait-badge img");
+  const portrait = page.locator(".hero-portrait");
   assert.equal(await portrait.count(), 1, "Uploaded portrait must be displayed");
-  assert.equal(await portrait.getAttribute("src"), "assets/profile-photo.jpg");
+  assert.equal(await portrait.getAttribute("src"), "assets/profile-photo.jpg?v=20261215");
   const portraitLoaded = await portrait.evaluate(img => img.complete && img.naturalWidth > 0 && img.naturalHeight > 0);
   assert.equal(portraitLoaded, true, "Portrait image must load");
   assert.equal(await page.locator("#certifications .credentials-card").count(), 3, "All three uploaded certificate entries must appear");
@@ -52,9 +57,9 @@ async function checkPage(label, width, height) {
   assert.equal(await page.getByRole("heading", { name: "Prompt Engineering for ChatGPT" }).count(), 1);
 
   await page.getByRole("button", { name: /Web/ }).click();
-  assert.equal(await page.locator(".project-card:visible").count(), 1);
+  assert.equal(await page.locator(".project-card:visible").count(), 2);
   await page.getByRole("button", { name: /All projects/ }).click();
-  assert.equal(await page.locator(".project-card:visible").count(), 3);
+  assert.equal(await page.locator(".project-card:visible").count(), 4);
 
   const initial = await page.locator("html").getAttribute("data-theme");
   await page.locator("#theme-button").click();
