@@ -1,48 +1,38 @@
-# Portfolio contact form — Formspree setup
+# Portfolio contact form — Formspree integration
 
-The website is hosted on **GitHub Pages**, which cannot send email directly from HTML/JavaScript without a form service. The old FormSubmit integration has been removed because messages were not reaching the inbox.
+The portfolio is hosted on GitHub Pages and sends contact submissions through **Formspree**. The previous FormSubmit integration has been removed.
 
-**Selected replacement: Formspree.** The free plan currently allows 50 submissions per month, an email notification action, and access to recent submissions through the Formspree dashboard.
+- Public website: https://maarijiqbal.github.io/maarij-iqbal-portfolio/#contact
+- Form endpoint (configured): **https://formspree.io/f/maejjzov**
+- Contact email: **maarijiqbal40@gmail.com** (set as the notification recipient in Formspree's dashboard)
+- Free plan information: https://formspree.io/plans/
+- Help center: https://help.formspree.io/
 
-- Formspree website: https://formspree.io/
-- Pricing: https://formspree.io/plans/
-- Form documentation: https://help.formspree.io/articles/building-your-form/building-an-html-form/
-- AJAX documentation: https://help.formspree.io/articles/building-your-form/submit-forms-with-javascript-ajax/
+## Current status
 
-## Current deployment status
+**The website's HTML and JavaScript are wired to the form endpoint.** The owner must still confirm the recipient email in Formspree and perform a real submission before inbox delivery can be called verified.
 
-The source is ready to use Formspree, but **there is no Formspree account-issued form ID yet**. An ID cannot be guessed or fabricated. Until it is added, the **Send Message** button opens an email draft in the visitor's mail app addressed to **maarijiqbal40@gmail.com**. The visitor must click Send in their own email application; this is not automatic delivery.
+On December 15, 2026, the owner's Gmail inbox contained an email titled **"Verify new email address for Formspree"**. Open it and confirm the address as directed. The GitHub deployment and automated browser tests alone cannot prove that Formspree delivered a notification into Gmail.
 
-No message is silently posted to an invalid endpoint. The contact page explicitly explains this fallback.
+## Check that messages actually arrive
 
-## Finish connecting email delivery
+1. Open Gmail for `maarijiqbal40@gmail.com`. Find **Verify new email address for Formspree** in Inbox or search `in:anywhere from:formspree.io`. Confirm your email through its link.
+2. Sign in at https://formspree.io/ and open the `maejjzov` contact form. Under its settings / workflow, confirm the notification email destination is `maarijiqbal40@gmail.com` and enabled.
+3. Open the [published contact section](https://maarijiqbal.github.io/maarij-iqbal-portfolio/#contact) in a browser and submit a **single real test message** with your name, an email you can reply to, and a brief message.
+4. Look for the submission in your Formspree dashboard's **Submissions** list. Check Gmail Inbox, Updates and Spam for the notification.
+5. If the dashboard shows the submission but Gmail has no notification, check Formspree's recipient verification, notification settings and spam/folder filters. If the dashboard has no submission, check the error message on the portfolio and Formspree's response in the browser network panel.
 
-1. Sign up or log in at https://formspree.io/register using the email account you want to receive portfolio inquiries at.
-2. Create a project named `Maarij Iqbal Portfolio` and a form named `Portfolio Contact` with **name**, **email** and **message** fields.
-3. In the form's workflow/notifications, configure email notifications to **maarijiqbal40@gmail.com**. Verify any address Formspree asks you to verify.
-4. Open the form's **Integration** page and copy its exact endpoint, which looks like `https://formspree.io/f/abcdefgh`.
-5. In `docs/index.html`, find `<form id="contact-form"` and replace BOTH:
-   - `action="#contact"` with `action="https://formspree.io/f/YOUR_REAL_FORM_ID"`.
-   - `data-formspree-endpoint=""` with `data-formspree-endpoint="https://formspree.io/f/YOUR_REAL_FORM_ID"`.
-   Do not leave a placeholder, copy a dashboard URL, or publish someone else's form ID.
-6. Commit the change and let GitHub Pages deploy. Test from the live contact form with a different sending email address. Look in the Formspree **Submissions** dashboard and your Gmail inbox (also Spam/Promotions).
-7. If the form appears in Formspree's dashboard but no email arrives, check the email notification action and recipient verification in Formspree. If it does not appear in the dashboard, inspect the browser's network response for Formspree form errors.
+## How it works
 
-You can instead send the endpoint in chat and have ChatGPT put it in the GitHub file and run the automated tests.
+- HTML: `docs/index.html`, with `method="POST"` and BOTH `action` and `data-formspree-endpoint` set to the assigned URL.
+- Form fields: `name`, `email`, `message`, hidden `subject` and `source`, plus the Formspree `_gotcha` spam trap.
+- JavaScript: `docs/portfolio.js` submits `FormData` with `Accept: application/json`, and shows accessible success/error feedback. It disables the send button while a request is pending and retains entered text on failure.
+- The form only reports when Formspree **accepts** a submission; it does not falsely claim inbox receipt.
+- Without JavaScript, the standard HTML POST uses the same real endpoint.
+- A separate **Use my email app** button still opens an ordinary email draft to `maarijiqbal40@gmail.com`; the visitor must click Send in their mail app.
 
-## How the replacement works
+## Tests and privacy
 
-- Form URL: `https://formspree.io/f/<id>` (assigned by Formspree).
-- Method: `POST`, with `name`, `email`, `message`, and a hidden `subject`.
-- Anti-spam field: Formspree's documented `_gotcha` honeypot.
-- With JavaScript: submits the form as `FormData` with `Accept: application/json`, displays errors, keeps typed text on failure, and prevents duplicate clicks.
-- Without JavaScript, after the valid URL is configured: the same form's normal POST action works.
-- Before configuration, **Send Message** opens the visitor's own email app rather than pretending Formspree received anything.
-- Even when Formspree reports acceptance, the page does **not** claim that an email was confirmed delivered into the Gmail inbox.
-- Browser QA mocks responses and never sends a real email. The site requires one real inbox test after activation.
+The [Playwright QA script](tests/portfolio-smoke.mjs) checks desktop/mobile form fields, the exact real endpoint and mocked success/error responses, but **does not send an actual form submission**. Browser tests do not replace the inbox verification above.
 
-## Privacy and security
-
-Formspree is a third-party processor for form messages. The form asks only for the sender's name, email and message, and warns users not to send passwords or sensitive material. The destination email address is intentionally listed publicly elsewhere on the portfolio for direct contact. Do not commit account passwords, login tokens, or private API keys to GitHub.
-
-**Important:** Formspree's standard form ID is a public submission endpoint, *not* an account or admin API key. A real owner-account setup is still required; the contact site itself cannot create the form or verify mailbox delivery.
+Form messages are processed by Formspree, a third party. Visitors should not enter passwords or confidential information. The form ID is an intended public submission URL, not an admin token; do not publish your Formspree login information or private API keys.
