@@ -939,5 +939,6 @@ html.motion-ready .reveal-item.credentials-card:hover{transform:translateY(-3px)
 .contact-mailto-button:hover{color:#ddfff9}
 .contact-mailto-button:focus-visible{outline:2px solid #6cfbe6;outline-offset:4px;border-radius:2px}
 .contact-mailto-button span{margin-left:4px}
+.contact-delivery-fallback small{display:block;flex-basis:100%;font-size:11px;color:#8fa9af;line-height:1.55}
 @media(max-width:600px){.contact-delivery-fallback{gap:4px 7px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){.contact-mailto-button{transition:none}}
