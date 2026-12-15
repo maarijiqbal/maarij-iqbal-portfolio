@@ -770,3 +770,165 @@ body{background:#041116;color:var(--text);overflow-x:clip}
 .linux-credential-card .credential-verify-button:hover{background:#51ffe9;border-color:#51ffe9;transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,220,198,.25);color:#03171b}
 .linux-credential-card .credential-proof{margin-top:12px;font-size:11px;line-height:1.6}
 @media(max-width:500px){.linux-credential-card .credential-verify-button{width:100%;padding:13px 10px;font-size:12px}}
+
+/* === 2026 PORTFOLIO POLISH: CONTACT + MOTION + CONSISTENCY === */
+/* Smaller, balanced typography without shrinking the hero's presence. */
+.hero-reference h1{font-size:clamp(58px,5.65vw,92px);line-height:1.07;letter-spacing:-.052em}
+.hero-reference .hero-role{font-size:clamp(19px,1.85vw,27px);letter-spacing:-.018em;line-height:1.45}
+.hero-reference .hero-eyebrow{font-size:clamp(12px,1vw,15px)}
+.hero-reference .hero-stat-content strong{font-size:clamp(23px,2vw,29px)}
+.hero-reference .hero-stat-card:nth-child(2) strong{font-size:clamp(20px,1.75vw,24px)}
+.hero-reference .hero-education{font-size:clamp(18px,1.55vw,21px)}
+/* Certificate verification links: identical treatment for all three. */
+.credential-section .credentials-card{border-color:rgba(0,223,205,.24);background:linear-gradient(150deg,rgba(0,125,113,.085),var(--surface) 64%)}
+.credential-section .credentials-card .credential-link,
+.credential-section .linux-credential-card .credential-verify-button{
+ display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:45px;
+ min-width:224px;max-width:100%;width:fit-content;
+ padding:11px 17px;border:1px solid rgba(5,230,207,.77);
+ border-radius:12px;background:rgba(0,210,188,.09);color:#7df8e7;
+ box-shadow:none;line-height:1.3;white-space:nowrap;text-decoration:none;
+ font-size:13px;font-weight:740;
+ transition:background .22s ease,border-color .22s ease,transform .22s ease,box-shadow .22s ease
+}
+.credential-section .credentials-card .credential-link svg{
+ display:block;flex:0 0 18px;width:18px;height:18px;color:#44ead7
+}
+.credential-section .credentials-card .credential-link .credential-button-text{display:inline;color:inherit;font-size:13px;font-weight:760;flex:1}
+.credential-section .credentials-card .credential-link .credential-arrow{color:#44ead7;display:inline;font-size:17px;line-height:1;font-weight:700}
+.credential-section .credentials-card .credential-link:hover,
+.credential-section .linux-credential-card .credential-verify-button:hover{
+ transform:translateY(-2px);
+ background:rgba(0,223,202,.2);
+ border-color:#31f9e3;
+ box-shadow:0 10px 24px rgba(0,221,191,.11);
+ color:#ccfff6
+}
+.credential-section .credentials-card .credential-link:focus-visible{outline:3px solid #9ffff2;outline-offset:3px}
+/* Redesigned contact section with real email form and prominent LinkedIn link. */
+.contact-section{scroll-margin-top:100px;padding-top:100px;padding-bottom:125px}
+.contact-panel{
+ display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+ align-items:center;gap:clamp(28px,4.2vw,78px);
+ padding:clamp(30px,5vw,76px);
+ background:radial-gradient(ellipse 45% 75% at 95% 8%,rgba(0,207,187,.11),transparent 80%),linear-gradient(136deg,#071b24,#0a2530 52%,#081e28);
+ border-color:rgba(0,236,209,.25);border-radius:28px
+}
+.contact-glow{right:-160px;top:-200px;pointer-events:none}
+.contact-intro,.contact-form{position:relative;z-index:1;min-width:0}
+.contact-panel .contact-intro h2{margin:12px 0 23px;font-size:clamp(44px,4.5vw,66px);line-height:1.1;letter-spacing:-.059em;max-width:580px}
+.contact-intro>p{max-width:485px;font-size:15px;line-height:1.8;color:#b9cdd1;margin:0 0 28px}
+.contact-socials{display:flex;flex-wrap:wrap;align-items:center;gap:11px}
+.contact-social-link{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:11px 16px;border-radius:12px;border:1px solid rgba(0,231,210,.32);color:#c7f5ef;background:rgba(0,218,198,.04);font-size:13px;font-weight:740;line-height:1.3;transition:transform .2s,background .2s,border-color .2s}
+.contact-social-link svg{display:block;width:20px;height:20px;color:#45f4df;flex-shrink:0}
+.contact-social-link span{color:#3bf2d9}
+.contact-social-link:hover{background:rgba(0,224,205,.14);border-color:#32e5d2;transform:translateY(-2px)}
+.contact-social-link:focus-visible{outline:3px solid #66ffe8;outline-offset:3px}
+.contact-intro .contact-email-alternative{margin:22px 0 0;font-size:13px;color:#b2cbd0;overflow-wrap:anywhere}
+.contact-email-alternative a{color:#50efde;text-decoration:underline;text-underline-offset:4px}
+.contact-email-alternative a:hover{color:#c5fff6}
+.contact-form{
+ padding:clamp(23px,3.15vw,45px);border-radius:22px;
+ border:1px solid rgba(0,230,210,.33);
+ background:linear-gradient(155deg,rgba(16,52,60,.93),rgba(4,28,36,.95));
+ box-shadow:0 19px 65px rgba(0,6,15,.23),inset 0 1px 0 rgba(255,255,255,.035);
+}
+.form-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.18em;font-weight:770;color:#55e8d6}
+.form-status-dot{display:inline-block;width:8px;height:8px;background:#17d3b8;border-radius:50%;box-shadow:0 0 0 4px rgba(0,228,200,.12)}
+.contact-form h3{font-size:clamp(24px,2.2vw,32px);font-weight:810;letter-spacing:-.04em;line-height:1.2;margin:12px 0 7px;color:#f6fcfc}
+.contact-form .form-description{margin:0 0 24px;font-size:13px;line-height:1.7;color:#acc8cd}
+.contact-form-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 14px}
+.form-field{display:flex;flex-direction:column;min-width:0;gap:9px}
+.form-field-wide{grid-column:1/-1}
+.form-field label{font-size:12px;font-weight:700;color:#e7f6f7;line-height:1.4}
+.form-field label span{color:#25edd9}
+.form-field input,.form-field textarea{
+ appearance:none;box-sizing:border-box;width:100%;min-width:0;
+ padding:13px 15px;min-height:49px;
+ border:1px solid rgba(173,228,227,.25);border-radius:11px;
+ background:rgba(2,17,24,.64);color:#f7ffff;
+ font:500 14px/1.5 inherit;
+ font-size:14px;line-height:1.5;font-family:inherit;
+ outline:none;caret-color:#00edd7;
+ transition:border-color .18s ease,box-shadow .18s ease,background .18s ease
+}
+.form-field textarea{min-height:138px;max-height:350px;resize:vertical}
+.form-field input::placeholder,.form-field textarea::placeholder{color:#7f9ca4;opacity:1}
+.form-field input:focus,.form-field textarea:focus{
+ border-color:#00e8d2;box-shadow:0 0 0 3px rgba(0,226,204,.13);background:rgba(2,22,27,.87)
+}
+.form-field input:focus-visible,.form-field textarea:focus-visible{outline:0}
+.form-field input:user-invalid,.form-field textarea:user-invalid{border-color:#f1a4a0}
+.form-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important}
+.contact-submit{
+ display:flex;align-items:center;justify-content:center;gap:12px;
+ margin-top:22px;width:100%;min-height:52px;padding:13px 21px;
+ border:1px solid #05d4c1;border-radius:12px;
+ background:#05ddca;color:#031b20;cursor:pointer;
+ font-family:inherit;font-size:15px;font-weight:840;letter-spacing:-.01em;
+ box-shadow:0 10px 30px rgba(0,220,199,.13);
+ transition:transform .2s ease,background .2s ease,box-shadow .2s ease
+}
+.contact-submit svg{display:block;width:19px;height:19px;flex:0 0 19px}
+.contact-submit:hover:not(:disabled){background:#54ffec;transform:translateY(-2px);box-shadow:0 14px 35px rgba(0,220,199,.22)}
+.contact-submit:focus-visible{outline:3px solid #f0ffff;outline-offset:3px}
+.contact-submit:disabled{opacity:.69;cursor:progress}
+.contact-form-status{font-size:12px;line-height:1.55;font-weight:650;margin:0;min-height:0}
+.contact-form-status:not(:empty){padding:11px 13px;margin-top:14px;border-radius:10px;border:1px solid rgba(0,227,207,.35);background:rgba(0,209,188,.08);color:#bffcf1}
+.contact-form-status.is-error:not(:empty){background:rgba(250,155,136,.08);border-color:rgba(255,190,160,.35);color:#ffd0c6}
+.contact-form-status.is-pending:not(:empty){background:rgba(0,209,188,.05);color:#b9e6dc}
+.contact-form-privacy{font-size:10px;line-height:1.55;margin:14px 0 0;color:#9bb9be}
+.footer-right{flex-wrap:wrap}
+.footer-right a{font-size:12px}
+section[id]{scroll-margin-top:96px}
+/* Small, one-time scroll reveals. No continuous motion or portrait zooming. */
+html.motion-ready .reveal-item{opacity:0;transform:translate3d(0,17px,0);transition:opacity .65s cubic-bezier(.22,.85,.2,1),transform .65s cubic-bezier(.22,.85,.2,1);transition-delay:var(--reveal-delay,0ms)}
+html.motion-ready .reveal-item.is-visible{opacity:1;transform:translate3d(0,0,0)}
+html.motion-ready .reveal-item.project-card:hover,
+html.motion-ready .reveal-item.credentials-card:hover{transform:translateY(-3px)}
+.hero-reference .hero-portrait-scene,.hero-reference .hero-visual,.hero-reference .hero-glow{animation:none!important}
+@media(max-width:1370px){
+ .hero-reference h1{font-size:clamp(56px,5.6vw,78px)}
+ .hero-reference .hero-role{font-size:clamp(19px,1.8vw,25px)}
+}
+@media(max-width:1120px){
+ .hero-reference h1{font-size:clamp(52px,5.9vw,67px)}
+ .hero-reference .hero-role{font-size:clamp(19px,2.1vw,23px)}
+ .contact-panel{gap:26px;padding:34px}
+ .contact-panel .contact-intro h2{font-size:clamp(38px,4vw,52px)}
+}
+@media(max-width:900px){
+ .hero-reference h1{font-size:clamp(51px,8.2vw,74px)}
+ .hero-reference .hero-role{font-size:clamp(19px,3vw,24px)}
+ .contact-panel{grid-template-columns:1fr;padding:clamp(25px,5.5vw,40px);gap:32px}
+ .contact-panel .contact-intro h2{font-size:clamp(42px,6vw,58px);max-width:100%}
+ .contact-intro>p{max-width:690px}
+}
+@media(max-width:600px){
+ .hero-reference h1{font-size:clamp(43px,11.4vw,60px)}
+ .hero-reference .hero-role{font-size:clamp(16px,4.3vw,21px)}
+ .hero-reference .hero-eyebrow{font-size:11px}
+ .hero-reference .hero-education{font-size:14px}
+ .contact-section{padding-top:60px;padding-bottom:85px}
+ .contact-panel{padding:20px;border-radius:19px;gap:24px}
+ .contact-panel .contact-intro h2{font-size:clamp(38px,9vw,49px)}
+ .contact-intro>p{font-size:14px}
+ .contact-form{padding:21px 17px;border-radius:15px}
+ .contact-form-fields{grid-template-columns:1fr;gap:14px}
+ .contact-socials{gap:9px}
+ .contact-social-link{font-size:12px;padding:10px 12px}
+ .credential-section .credentials-card .credential-link,.credential-section .linux-credential-card .credential-verify-button{min-width:205px;width:fit-content;font-size:12px;padding:12px 13px}
+ .credential-section .credentials-card .credential-link .credential-button-text{font-size:12px}
+ .contact-submit{min-height:52px}
+}
+@media(max-width:380px){
+ .hero-reference h1{font-size:clamp(40px,11vw,46px)}
+ .contact-social-link{width:100%}
+ .contact-form{padding:20px 13px}
+ .credential-section .credentials-card .credential-link,.credential-section .linux-credential-card .credential-verify-button{min-width:0;width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ html.motion-ready .reveal-item{opacity:1!important;transform:none!important;transition:none!important}
+ .contact-submit:hover:not(:disabled),.contact-social-link:hover,
+ .credential-section .credentials-card .credential-link:hover{transform:none!important}
+}
