@@ -97,65 +97,73 @@ async function checkPage(label, width, height) {
   await page.getByRole("button", { name: /All projects/ }).click();
   assert.equal(await page.locator(".project-card:visible").count(), 4);
 
-  // Contact form: verify real endpoint, required fields, and honest AJAX feedback.
+  // Formspree integration: no external submissions during automated QA.
   const contactForm = page.locator("#contact-form");
-  assert.equal(await contactForm.count(), 1, "Contact form must be present");
-  assert.equal(await contactForm.getAttribute("method"), "POST");
-  assert.equal(await contactForm.getAttribute("action"), "https://formsubmit.co/maarijiqbal40@gmail.com");
-  assert.equal(await contactForm.locator('[name="_url"]').inputValue(), "https://maarijiqbal.github.io/maarij-iqbal-portfolio/#contact", "FormSubmit should know the official source page");
-  assert.equal(await page.locator("#contact-mailto-button").count(), 1, "Visitor must have a direct email fallback");
-  await page.locator("#contact-mailto-button").click();
-  assert.equal(await contactForm.locator("#contact-name").evaluate(el => el.validity.valueMissing), true, "Direct email fallback must require the same fields");
+  assert.equal(await contactForm.count(), 1);
+  assert.equal(await contactForm.getAttribute("action"), "#contact");
+  assert.equal(await contactForm.getAttribute("data-formspree-endpoint"), "");
+  assert.equal(await page.locator("#contact-mailto-button").count(), 1);
+  assert.equal(await page.locator("#contact-direct-submit").count(), 0);
+  assert.equal(await contactForm.locator('[name="_gotcha"]').count(), 1);
+  assert.equal(await contactForm.locator('[name="subject"]').count(), 1);
   for (const field of ["name", "email", "message"]) {
     assert.equal(await contactForm.locator('[name="' + field + '"]').count(), 1);
-    assert.equal(await contactForm.locator('[name="' + field + '"]').getAttribute("required"), "", "Missing required field: " + field);
+    assert.equal(await contactForm.locator('[name="' + field + '"]').getAttribute("required"), "");
   }
-  assert.equal(await page.locator("#contact .contact-social-linkedin").getAttribute("href"), "https://www.linkedin.com/in/maarij-iqbal-6b0426332");
-  await contactForm.locator("#contact-submit").click();
-  assert.equal(await contactForm.locator("#contact-name").evaluate(el => el.validity.valueMissing), true, "Blank form must not submit");
+  assert.equal(await page.locator("#contact .contact-social-linkedin").getAttribute("href"),
+    "https://www.linkedin.com/in/maarij-iqbal-6b0426332");
+  await page.locator("#contact-mailto-button").click();
+  assert.equal(await contactForm.locator("#contact-name").evaluate(el => el.validity.valueMissing), true);
+
+  // Simulate a valid endpoint supplied by the site owner.
+  await contactForm.evaluate(el => { el.dataset.formspreeEndpoint = "https://formspree.io/f/testportfolio123"; });
   await page.evaluate(() => {
-    window.__contactTestRequests = [];
+    window.__contactRequests = [];
     window.fetch = async (url, options) => {
-      window.__contactTestRequests.push({url:String(url),method:options.method,body:JSON.parse(options.body)});
-      return {ok:true, json:async () => ({success:"true", message:"Submitted"})};
+      window.__contactRequests.push({
+        url: String(url), method: options.method,
+        accept: options.headers.Accept, data: Object.fromEntries(options.body.entries())
+      });
+      return {ok:true,status:200,json:async()=>({ok:true,next:"/thanks"})};
     };
   });
   await contactForm.locator("#contact-name").fill("Portfolio Test");
   await contactForm.locator("#contact-email").fill("tester@example.com");
   await contactForm.locator("#contact-message").fill("Hello, I would like to discuss a software project.");
   await contactForm.locator("#contact-submit").click();
-  await page.waitForFunction(() => document.querySelector("#contact-form-status")?.textContent.includes("accepted by FormSubmit"));
-  assert.match(await page.locator("#contact-form-status").innerText(), /Email delivery cannot be confirmed here/, "Acceptance must not be described as proven email delivery");
-  const requests = await page.evaluate(() => window.__contactTestRequests);
-  assert.equal(requests.length,1,"Exactly one AJAX request must be issued");
-  assert.equal(requests[0].url, "https://formsubmit.co/ajax/maarijiqbal40@gmail.com");
-  assert.equal(requests[0].method, "POST");
-  assert.equal(requests[0].body.name,"Portfolio Test");
-  assert.equal(requests[0].body.email,"tester@example.com");
-  assert.match(requests[0].body.message,/software project/);
-  assert.equal(await contactForm.locator("#contact-name").inputValue(),"","Form should reset on a confirmed submission");
-  assert.equal(await contactForm.locator("#contact-submit").isEnabled(),true,"Send button must re-enable after submission");
+  await page.waitForFunction(() =>
+    document.querySelector("#contact-form-status")?.textContent.includes("accepted by the contact service")
+  );
+  assert.match(await page.locator("#contact-form-status").innerText(),
+    /Inbox delivery cannot be independently confirmed/);
+  const requests = await page.evaluate(() => window.__contactRequests);
+  assert.equal(requests.length,1);
+  assert.equal(requests[0].url,"https://formspree.io/f/testportfolio123");
+  assert.equal(requests[0].method,"POST");
+  assert.equal(requests[0].accept,"application/json");
+  assert.equal(requests[0].data.name,"Portfolio Test");
+  assert.equal(requests[0].data.email,"tester@example.com");
+  assert.match(requests[0].data.message,/software project/);
+  assert.equal(requests[0].data._gotcha,"");
+  assert.equal(await contactForm.locator("#contact-name").inputValue(),"");
+
   await page.evaluate(() => {
-    window.fetch = async () => ({ok:true,json:async () => ({success:"false", message:"This form needs Activation. We've sent you an email."})});
+    window.fetch = async () => ({
+      ok:false,status:422,json:async()=>({ok:false,errors:[{message:"Invalid input"}]})
+    });
   });
   await contactForm.locator("#contact-name").fill("Portfolio Test");
   await contactForm.locator("#contact-email").fill("tester@example.com");
-  await contactForm.locator("#contact-message").fill("This message should not display a false success state.");
+  await contactForm.locator("#contact-message").fill("Keep this text if submission fails.");
   await contactForm.locator("#contact-submit").click();
-  await page.waitForFunction(() => document.querySelector("#contact-form-status")?.textContent.includes("awaiting activation"));
-  assert.equal(await contactForm.locator("#contact-form-status").evaluate(el => el.classList.contains("is-error")),true);
+  await page.waitForFunction(() =>
+    document.querySelector("#contact-form-status")?.textContent.includes("could not accept")
+  );
+  assert.equal(await page.locator("#contact-form-status")
+    .evaluate(el => el.classList.contains("is-error")),true);
+  assert.equal(await contactForm.locator("#contact-name").inputValue(),"Portfolio Test");
   assert.equal(await contactForm.locator("#contact-submit").isEnabled(),true);
-  assert.equal(await page.locator("#contact-mailto-button").isEnabled(), true);
-  assert.equal(await page.locator("#contact-direct-submit").count(), 1, "Standard FormSubmit retry button must exist");
-  await page.evaluate(() => {
-    window.__nativeFormSubmitted = false;
-    HTMLFormElement.prototype.submit = function () {
-      window.__nativeFormSubmitted = this.id === "contact-form";
-    };
-  });
-  await page.locator("#contact-direct-submit").click();
-  assert.equal(await page.evaluate(() => window.__nativeFormSubmitted), true, "Direct retry should use the native HTML POST, not AJAX");
-  // No test submits anything to the real FormSubmit service.
+  // No real submissions are sent to the new provider by these tests.
 
   // Fixed dark theme is intentional: it matches the selected design mockup.
   assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
