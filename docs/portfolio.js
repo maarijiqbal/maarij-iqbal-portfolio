@@ -98,98 +98,101 @@
     trackedSections.forEach(section => observer.observe(section));
   }
 
-  // Contact form: progressively enhanced FormSubmit email delivery.
-  // The ordinary HTML form action remains a fallback when JavaScript is unavailable.
+  // Contact form for GitHub Pages: Formspree accepts AJAX submissions once
+  // the account owner adds the issued /f/<id> endpoint to the form markup.
+  // Until then, the form opens an email draft rather than posting to a fake URL.
   const contactForm = document.getElementById("contact-form");
   if (contactForm) {
     const submitButton = document.getElementById("contact-submit");
     const submitLabel = contactForm.querySelector(".contact-submit-label");
     const status = document.getElementById("contact-form-status");
+    const mailtoButton = document.getElementById("contact-mailto-button");
+    const deliveryNote = document.getElementById("contact-delivery-note");
     const initialLabel = submitLabel ? submitLabel.textContent : "Send Message";
 
-    const showContactStatus = (message, kind) => {
+    function getFormspreeEndpoint() {
+      const value = String(contactForm.dataset.formspreeEndpoint || "").trim();
+      // Only a real, dashboard-issued Formspree endpoint is accepted.
+      return /^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/.test(value) ? value : "";
+    }
+
+    function showContactStatus(message, kind = "") {
       if (!status) return;
       status.textContent = message;
       status.classList.toggle("is-error", kind === "error");
       status.classList.toggle("is-pending", kind === "pending");
-    };
+    }
+
+    function openEmailDraft() {
+      if (!contactForm.reportValidity()) return;
+      const name = String(contactForm.elements.namedItem("name")?.value ?? "").trim();
+      const senderEmail = String(contactForm.elements.namedItem("email")?.value ?? "").trim();
+      const message = String(contactForm.elements.namedItem("message")?.value ?? "").trim();
+      if (!name || !senderEmail || !message) return;
+      const subject = "Portfolio inquiry from " + name;
+      const body = "From: " + name + "\nReply-to: " + senderEmail + "\n\n" + message +
+        "\n\nSent from the Maarij Iqbal portfolio.";
+      const draft = "mailto:maarijiqbal40@gmail.com?subject=" +
+        encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      showContactStatus("An email draft is opening. Please press Send in your email app; it has not been sent yet.", "pending");
+      window.location.href = draft;
+    }
+
+    if (mailtoButton) mailtoButton.addEventListener("click", openEmailDraft);
+    if (getFormspreeEndpoint()) {
+      contactForm.action = getFormspreeEndpoint();
+      if (deliveryNote) deliveryNote.textContent = "Prefer sending with your email app instead?";
+    }
 
     contactForm.addEventListener("input", () => {
-      if (status && (status.classList.contains("is-error") || status.classList.contains("is-pending"))) {
-        showContactStatus("", "");
-      }
+      if (status?.textContent && (status.classList.contains("is-error") ||
+          status.classList.contains("is-pending"))) showContactStatus("");
     });
 
-    // Static-hosting fallback: a visitor may compose their message in their own email app.
-    // This does not send mail automatically and must never be reported as delivered.
-    const mailtoButton = document.getElementById("contact-mailto-button");
-    if (mailtoButton) {
-      mailtoButton.addEventListener("click", () => {
-        if (!contactForm.reportValidity()) return;
-        const name = String(contactForm.elements.namedItem("name")?.value ?? "").trim();
-        const senderEmail = String(contactForm.elements.namedItem("email")?.value ?? "").trim();
-        const message = String(contactForm.elements.namedItem("message")?.value ?? "").trim();
-        if (!name || !senderEmail || !message) return;
-        const subject = "Portfolio inquiry from " + name;
-        const body = "From: " + name + "\nReply-to: " + senderEmail + "\n\n" + message + "\n\nSent from the Maarij Iqbal portfolio contact page.";
-        const draft = "mailto:maarijiqbal40@gmail.com?subject=" +
-          encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-        showContactStatus("Your email app should open a draft. Please press Send in the email app to deliver it.", "pending");
-        window.location.href = draft;
-      });
-    }
-
-    // Troubleshooting: use FormSubmit's documented plain POST workflow.
-    // It bypasses our AJAX handler and displays FormSubmit's own activation/error page.
-    const directSubmitButton = document.getElementById("contact-direct-submit");
-    if (directSubmitButton) {
-      directSubmitButton.addEventListener("click", () => {
-        if (!contactForm.reportValidity()) return;
-        showContactStatus("Opening FormSubmit's confirmation page. If your email is not activated, follow its instructions.", "pending");
-        HTMLFormElement.prototype.submit.call(contactForm);
-      });
-    }
-
     contactForm.addEventListener("submit", async event => {
-      if (!window.fetch || !window.FormData) return;
       event.preventDefault();
-      if (!contactForm.reportValidity() || (submitButton && submitButton.disabled)) return;
+      if (!contactForm.reportValidity() || submitButton?.disabled) return;
 
-      const data = Object.fromEntries(new FormData(contactForm).entries());
-      // A hidden honeypot blocks basic automated spam without burdening real visitors.
-      if (data._honey) {
+      const endpoint = getFormspreeEndpoint();
+      if (!endpoint) {
+        // No external account is linked yet. Compose an email rather than
+        // claim a message was delivered or submit to an unregistered ID.
+        openEmailDraft();
+        return;
+      }
+
+      const payload = new FormData(contactForm);
+      if (String(payload.get("_gotcha") || "").trim()) {
         contactForm.reset();
         return;
       }
 
       if (submitButton) submitButton.disabled = true;
       if (submitLabel) submitLabel.textContent = "Sending...";
-      showContactStatus("Sending your message securely to the contact service...", "pending");
+      showContactStatus("Submitting your message...", "pending");
 
       const controller = typeof AbortController === "function" ? new AbortController() : null;
       const timeout = controller ? window.setTimeout(() => controller.abort(), 18000) : null;
       try {
-        const response = await fetch("https://formsubmit.co/ajax/maarijiqbal40@gmail.com", {
+        const response = await fetch(endpoint, {
           method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify(data),
+          body: payload,
+          headers: { Accept: "application/json" },
           ...(controller ? { signal: controller.signal } : {})
         });
-        const result = await response.json();
-        // FormSubmit returns success as the strings "true" or "false".
-        // The "false" string is truthy, so check explicitly to avoid false success.
-        const accepted = response.ok && (result.success === "true" || result.success === true);
-        if (accepted) {
+        let result = {};
+        try { result = await response.json(); } catch { /* Preserve HTTP error status. */ }
+        if (response.ok && result.ok !== false && !result.error &&
+            !(Array.isArray(result.errors) && result.errors.length)) {
           contactForm.reset();
-          // An accepted request is NOT proof of delivery to the recipient's inbox.
-          showContactStatus("Your message was accepted by FormSubmit. Email delivery cannot be confirmed here. For urgent messages, please use LinkedIn or your email app.", "success");
-        } else if (/activat|confirm.*email|verify.*email/i.test(String(result?.message ?? ""))) {
-          showContactStatus("Email delivery is awaiting activation. Please contact me on LinkedIn for now.", "error");
+          showContactStatus("Your message was accepted by the contact service. Thank you! Inbox delivery cannot be independently confirmed.", "success");
+        } else if (response.status === 429) {
+          showContactStatus("Too many requests right now. Please try again later or use the email link.", "error");
         } else {
-          showContactStatus("Sorry, your message could not be sent. Please try again or reach me on LinkedIn.", "error");
+          showContactStatus("The contact service could not accept your message. Please try the email-app option instead.", "error");
         }
       } catch {
-        showContactStatus("Connection issue — your message was not confirmed as sent. Please try again or reach me on LinkedIn.", "error");
+        showContactStatus("Network error: your message was not confirmed as sent. Please use the email-app option.", "error");
       } finally {
         if (timeout !== null) window.clearTimeout(timeout);
         if (submitButton) submitButton.disabled = false;
