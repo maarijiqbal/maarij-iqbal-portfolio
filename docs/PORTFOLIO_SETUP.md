@@ -45,7 +45,7 @@ cd docs
 python -m http.server 8000
 \`\`\`
 
-Open http://localhost:8000 and check desktop/mobile widths. The site has no external JavaScript libraries or analytics. Contact messages are sent to a third-party form forwarding service, FormSubmit.co; see [Contact form setup](CONTACT_FORM_SETUP.md) for email activation and privacy details.
+Open http://localhost:8000 and check desktop/mobile widths. The site has no external JavaScript libraries or analytics. The contact form is ready to use Formspree when a real form ID is supplied. Until then, the button opens an email draft without silently sending data to a placeholder. See the [contact form setup guide](CONTACT_FORM_SETUP.md) for steps and delivery verification.
 
 Automated checks are defined in \`.github/workflows/portfolio-qa.yml\`. They require GitHub Actions to be enabled for the repository.
 
@@ -57,7 +57,7 @@ The supplied portrait, details of three completed certificates, and a one-page [
 
 The site now has an accessible three-field **Name / Email / Message** contact form, an AJAX submission status, a normal HTML form fallback, and clear links to [LinkedIn](https://www.linkedin.com/in/maarij-iqbal-6b0426332) in the hero, contact section and footer.
 
-**Required owner action:** Open the published form and submit one real test message, then follow the FormSubmit verification email to activate forwarding to `maarijiqbal40@gmail.com`. Submit a second test to confirm inbox delivery. No automated browser test can verify receipt of email. The complete procedure is in [CONTACT_FORM_SETUP.md](CONTACT_FORM_SETUP.md).
+**Required owner action:** Create a free form in [Formspree](https://formspree.io/), set the notification recipient to `maarijiqbal40@gmail.com`, then copy the real `https://formspree.io/f/...` endpoint and set the form's `action` and `data-formspree-endpoint` attributes. Verify the recipient email if asked and submit a test from the published site. The full steps are in [CONTACT_FORM_SETUP.md](CONTACT_FORM_SETUP.md).
 
 ## Future updates
 
