@@ -48,6 +48,10 @@
 <sub>These are clickable graphical buttons, not screenshots. The public CV omits a personal phone number.</sub>
 </div>
 
+## ✦ Get in touch
+
+The [live portfolio contact form](https://maarijiqbal.github.io/maarij-iqbal-portfolio/#contact) lets visitors send their **name, email and message** using FormSubmit.co, with validation, spam honeypot, accessible sending status and a normal HTML fallback. You can also [connect on LinkedIn](https://www.linkedin.com/in/maarij-iqbal-6b0426332). Form forwarding requires a **one-time owner email confirmation** before delivery starts; see [contact setup](docs/CONTACT_FORM_SETUP.md). Automated browser tests never submit real messages.
+
 ## ✦ Featured work
 
 <div align="center">
