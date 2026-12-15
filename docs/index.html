@@ -59,8 +59,8 @@
   }
   </script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="portfolio.css?v=teal-20261215">
-  <script src="portfolio.js?v=teal-20261215" defer></script>
+  <link rel="stylesheet" href="portfolio.css?v=contact-20261215">
+  <script src="portfolio.js?v=contact-20261215" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -281,7 +281,6 @@
           <div>
             <h2 id="cert-title" class="section-title">Credentials that<br><span class="muted">back the journey.</span></h2>
             <p>Three completed courses spanning AI foundations, prompt engineering and Linux. The details below come from the original certificates.</p>
-            <p class="credential-disclaimer">Coursera credential links are taken from the provided certificates. The links have not been independently verified through Coursera's website.</p>
           </div>
           <div class="credential-list">
             <article class="credentials-card">
@@ -291,7 +290,7 @@
                 <h3>AI For Everyone</h3>
                 <p>Online non-credit course authorized by DeepLearning.AI and offered through Coursera.</p>
                 <div class="credential-meta"><span>June 21, 2025</span><span>Andrew Ng</span></div>
-                <a class="credential-link" href="https://coursera.org/verify/PMPDWAF1VI0P" target="_blank" rel="noopener noreferrer" aria-label="Open AI For Everyone Coursera credential">View Coursera credential <span aria-hidden="true">↗</span></a>
+                <a class="credential-link credential-verify-button" href="https://coursera.org/verify/PMPDWAF1VI0P" target="_blank" rel="noopener noreferrer" aria-label="Verify AI For Everyone certificate on Coursera"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 12 2 2 4-4"/><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg> <span class="credential-button-text">Verify Certificate</span><span class="credential-arrow" aria-hidden="true">↗</span></a>
               </div>
             </article>
             <article class="credentials-card">
@@ -301,7 +300,7 @@
                 <h3>Prompt Engineering for ChatGPT</h3>
                 <p>Online non-credit course authorized by Vanderbilt University and offered through Coursera.</p>
                 <div class="credential-meta"><span>June 21, 2025</span><span>Dr. Jules White</span></div>
-                <a class="credential-link" href="https://coursera.org/verify/9TAWSCCCEK1R" target="_blank" rel="noopener noreferrer" aria-label="Open Prompt Engineering for ChatGPT Coursera credential">View Coursera credential <span aria-hidden="true">↗</span></a>
+                <a class="credential-link credential-verify-button" href="https://coursera.org/verify/9TAWSCCCEK1R" target="_blank" rel="noopener noreferrer" aria-label="Verify Prompt Engineering for ChatGPT certificate on Coursera"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 12 2 2 4-4"/><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg> <span class="credential-button-text">Verify Certificate</span><span class="credential-arrow" aria-hidden="true">↗</span></a>
               </div>
             </article>
             <article class="credentials-card linux-credential-card" id="linux-essentials-credential">
@@ -310,7 +309,7 @@
                 <h3>Linux Essentials</h3>
                 <p>Completed the NDG Linux Essentials course through Cisco Networking Academy.</p>
                 <div class="credential-meta"><span><time datetime="2026-10-11">October 11, 2026</time></span></div>
-                <a class="credential-link credential-verify-button" href="https://www.netacad.com/recognitions/verify/80d3bb0b-646e-43d7-825f-685e7dd27dbd" target="_blank" rel="noopener noreferrer" aria-label="Open Cisco Networking Academy verification for Maarij Iqbal's Linux Essentials certificate"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 12 2 2 4-4"/><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg> Verify Linux Essentials certificate <span aria-hidden="true">↗</span></a>
+                <a class="credential-link credential-verify-button" href="https://www.netacad.com/recognitions/verify/80d3bb0b-646e-43d7-825f-685e7dd27dbd" target="_blank" rel="noopener noreferrer" aria-label="Verify Linux Essentials certificate on Cisco Networking Academy"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 12 2 2 4-4"/><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg> <span class="credential-button-text">Verify Certificate</span><span class="credential-arrow" aria-hidden="true">↗</span></a>
               </div>
             </article>
           </div>
@@ -321,19 +320,50 @@
     <section class="section shell contact-section" id="contact" aria-labelledby="contact-title">
       <div class="contact-panel">
         <div class="contact-glow" aria-hidden="true"></div>
-        <div class="section-kicker"><span class="section-number">05 /</span> NEXT CHAPTER</div>
-        <h2 id="contact-title">Let's build something<br><span class="accent-text">worth using.</span></h2>
-        <p>Interested in Android development, AI integration, cybersecurity and opportunities to learn from great teams.</p>
-        <div class="contact-actions">
-          <a class="button button-light" href="https://github.com/maarijiqbal" target="_blank" rel="noopener noreferrer">Explore my GitHub <span aria-hidden="true">↗</span></a>
-          <a class="button button-outline" href="#projects">See featured projects <span aria-hidden="true">↗</span></a>
+        <div class="contact-intro">
+          <div class="section-kicker"><span class="section-number">05 /</span> LET'S CONNECT</div>
+          <h2 id="contact-title">Have an idea?<br><span class="accent-text">Let's talk.</span></h2>
+          <p>Open to internship opportunities, software projects, AI integration, and thoughtful conversations about technology. Tell me what you're working on.</p>
+          <div class="contact-socials" aria-label="Other ways to connect">
+            <a class="contact-social-link contact-social-linkedin" href="https://www.linkedin.com/in/maarij-iqbal-6b0426332" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.75H4.98V9.18h2.95v9.57ZM6.45 7.87a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42Zm12.3 10.88h-2.94v-4.66c0-1.11-.02-2.54-1.55-2.54-1.56 0-1.8 1.21-1.8 2.46v4.74H9.52V9.18h2.82v1.31h.04c.39-.74 1.35-1.52 2.78-1.52 2.97 0 3.59 1.95 3.59 4.48v5.3Z"/></svg>
+              Connect on LinkedIn <span aria-hidden="true">↗</span>
+            </a>
+            <a class="contact-social-link" href="https://github.com/maarijiqbal" target="_blank" rel="noopener noreferrer">Explore GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="contact-email-alternative">Prefer email? <a href="mailto:maarijiqbal40@gmail.com">maarijiqbal40@gmail.com</a></p>
         </div>
+        <form class="contact-form" id="contact-form" action="https://formsubmit.co/maarijiqbal40@gmail.com" method="POST" aria-labelledby="contact-form-title">
+          <span class="form-eyebrow"><span class="form-status-dot" aria-hidden="true"></span> GET IN TOUCH</span>
+          <h3 id="contact-form-title">Send me a message</h3>
+          <p class="form-description">Share a project idea, opportunity, or question. I'll get your message by email once the contact service is activated.</p>
+          <input type="hidden" name="_subject" value="New message from Maarij Iqbal Portfolio">
+          <input type="hidden" name="_template" value="table">
+          <div class="form-honeypot" aria-hidden="true"><label for="contact-company">Leave this field empty</label><input id="contact-company" name="_honey" type="text" autocomplete="off" tabindex="-1"></div>
+          <div class="contact-form-fields">
+            <div class="form-field">
+              <label for="contact-name">Your name <span aria-hidden="true">*</span></label>
+              <input id="contact-name" name="name" type="text" placeholder="Your full name" autocomplete="name" minlength="2" maxlength="120" required>
+            </div>
+            <div class="form-field">
+              <label for="contact-email">Email address <span aria-hidden="true">*</span></label>
+              <input id="contact-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" maxlength="254" required>
+            </div>
+            <div class="form-field form-field-wide">
+              <label for="contact-message">Your message <span aria-hidden="true">*</span></label>
+              <textarea id="contact-message" name="message" placeholder="Hi Maarij, I'd like to discuss..." rows="5" minlength="10" maxlength="4000" required></textarea>
+            </div>
+          </div>
+          <button class="contact-submit" id="contact-submit" type="submit"><span class="contact-submit-label">Send Message</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg></button>
+          <p class="contact-form-status" id="contact-form-status" role="status" aria-live="polite" aria-atomic="true"></p>
+          <p class="contact-form-privacy">Messages are processed by FormSubmit and forwarded to my email. Please don't include confidential information.</p>
+        </form>
       </div>
     </section>
   </main>
   <footer class="footer shell">
     <div><a href="#home" class="footer-logo" aria-label="Maarij Iqbal, back to top"><img src="assets/mi-monogram.svg" alt="" width="38" height="38"></a><span>Designed to learn. Built to improve.</span></div>
-    <div class="footer-right"><span>© <span id="year">2026</span> M. Maarij Iqbal</span><a href="#top">Back to top ↑</a></div>
+    <div class="footer-right"><span>© <span id="year">2026</span> M. Maarij Iqbal</span><a href="https://www.linkedin.com/in/maarij-iqbal-6b0426332" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="#contact">Contact</a><a href="#top">Back to top ↑</a></div>
   </footer>
 </body>
 </html>
