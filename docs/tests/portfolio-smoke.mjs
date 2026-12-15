@@ -71,8 +71,9 @@ async function checkPage(label, width, height) {
   const linuxVerify = page.locator('#certifications a[href="https://www.netacad.com/recognitions/verify/80d3bb0b-646e-43d7-825f-685e7dd27dbd"]');
   assert.equal(await linuxVerify.count(), 1, "Official QR-encoded Cisco Linux Essentials verification link missing");
   assert.equal(await linuxVerify.getAttribute("target"), "_blank", "Verification should open in a new tab");
-  assert.match(await page.locator("#certifications").innerText(), /Issued to Maarij Iqbal/);
-  assert.match(await page.locator("#certifications").innerText(), /80d3bb0b-646e-43d7-825f-685e7dd27dbd/);
+  const linuxCardText = await page.locator("#linux-essentials-credential").innerText();
+  assert.match(linuxCardText, /Completed the NDG Linux Essentials course through Cisco Networking Academy/);
+  assert.doesNotMatch(linuxCardText, /Certificate ID|80d3bb0b|Issued to Maarij Iqbal/, "Do not display certificate ID or extra metadata on the card");
 
   assert.equal(await page.getByRole("heading", { name: "AI For Everyone" }).count(), 1);
   assert.equal(await page.getByRole("heading", { name: "Prompt Engineering for ChatGPT" }).count(), 1);
