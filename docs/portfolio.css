@@ -527,3 +527,15 @@ strong { color: var(--text); }
   .metric > span { font-size: 9px; }
   .portfolio-art-body { padding: 20px 13px; }
 }
+
+/* Hero portrait spotlight — static, professional framing without automatic zoom. */
+.hero-visual {position:relative; isolation:isolate}
+.hero-photo-showcase {position:absolute; z-index:7; right:4%; top:9%; width:min(64%, 312px); padding:10px 10px 0; margin:0; border:1px solid color-mix(in srgb,var(--accent) 55%,var(--border)); border-radius:24px; background:linear-gradient(160deg,#173a48,#0e2131 68%); box-shadow:0 24px 70px rgba(4,12,25,.34); overflow:hidden; animation:none!important; transform:rotate(2deg); transition:box-shadow .25s ease, transform .25s ease}
+.hero-photo-showcase:before {content:""; position:absolute; z-index:-1; left:-18%; bottom:25%; width:135%; height:62%; border-radius:50%; background:radial-gradient(circle,color-mix(in srgb,var(--accent) 34%,transparent) 0%,transparent 69%)}
+.hero-photo-showcase img {display:block; width:100%; height:auto; aspect-ratio:1 / 1.05; object-fit:cover; object-position:center 28%; border-radius:17px 17px 10px 10px; border:1px solid rgba(255,255,255,.17); animation:none!important; transform:none!important}
+.hero-photo-showcase figcaption {display:flex; justify-content:center; align-items:center; flex-direction:column; gap:6px; font-size:11px; letter-spacing:.115em; line-height:1.35; font-weight:800; color:#F2F8FA; text-align:center; padding:16px 7px}
+.hero-photo-showcase figcaption span {font-size:9px; color:#70EACD; font-weight:660; letter-spacing:.08em}
+.hero-photo-showcase:hover {transform:rotate(0deg) translateY(-3px);box-shadow:0 25px 80px rgba(4,12,25,.48)}
+@media(max-width:980px){.hero-photo-showcase{right:5%;top:10%;width:min(62%,285px)}}
+@media(max-width:550px){.hero-photo-showcase{right:7%;top:13%;width:61%;border-radius:17px;padding:6px 6px 0}.hero-photo-showcase img{border-radius:12px}.hero-photo-showcase figcaption{font-size:9px;padding:9px 4px;gap:4px}.hero-photo-showcase figcaption span{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.hero-photo-showcase:hover{transform:none}}
