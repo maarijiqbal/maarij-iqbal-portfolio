@@ -88,7 +88,7 @@ Graphic assets live in the separate portfolio repository.
 
 <br/>
 
-<a href="https://maarijiqbal.github.io/maarij-iqbal-portfolio/#certifications"><img src="https://raw.githubusercontent.com/maarijiqbal/maarij-iqbal-portfolio/main/docs/assets/profile-ui/certificate-linux.svg" alt="Linux Essentials, NDG and Cisco Networking Academy, October 2026" width="416" /></a>
+<a href="https://www.netacad.com/recognitions/verify/80d3bb0b-646e-43d7-825f-685e7dd27dbd"><img src="https://raw.githubusercontent.com/maarijiqbal/maarij-iqbal-portfolio/main/docs/assets/profile-ui/certificate-linux.svg" alt="Verify Linux Essentials course completion certificate issued to Maarij Iqbal by Cisco Networking Academy, 11 October 2026" width="416" /></a>
 
 <br/>
 
@@ -96,7 +96,7 @@ Graphic assets live in the separate portfolio repository.
 
 
 <div align="center">
-<sub>Coursera credential links come from supplied certificates. Linux Essentials details appear on my portfolio because no public verification URL was provided.</sub>
+<sub>All three certificates have credential-specific links. The Linux Essentials card opens the Cisco Networking Academy verification URL embedded in its certificate QR code.</sub>
 </div>
 
 ## 🛠️ My development toolbox
