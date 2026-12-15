@@ -50,7 +50,7 @@
 
 ## ✦ Get in touch
 
-The [live portfolio contact form](https://maarijiqbal.github.io/maarij-iqbal-portfolio/#contact) lets visitors send their **name, email and message** using FormSubmit.co, with validation, spam honeypot, accessible sending status and a normal HTML fallback. You can also [connect on LinkedIn](https://www.linkedin.com/in/maarij-iqbal-6b0426332). Form forwarding requires a **one-time owner email confirmation** before delivery starts; see [contact setup](docs/CONTACT_FORM_SETUP.md). Automated browser tests never submit real messages.
+The [portfolio contact section](https://maarijiqbal.github.io/maarij-iqbal-portfolio/#contact) includes a **name, email and message** form, plus [LinkedIn](https://www.linkedin.com/in/maarij-iqbal-6b0426332) and direct email links. **Formspree** is the selected replacement backend (free tier: 50 submissions per month). Until the site owner supplies a real Formspree form ID, clicking Send Message opens an email-app draft, which must be sent from the visitor's email app. See the [contact setup guide](docs/CONTACT_FORM_SETUP.md); automated tests never submit real messages.
 
 ## ✦ Featured work
 
