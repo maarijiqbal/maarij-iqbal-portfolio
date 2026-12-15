@@ -369,8 +369,6 @@ strong { color: var(--text); }
 .credential-link { display: inline-flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 15px; background: var(--accent-dark); border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border)); border-radius: 10px; color: var(--accent); font-size: 12px; font-weight: 800; transition: transform .18s ease, border-color .18s ease; }
 .credential-link:hover { transform: translateY(-2px); border-color: var(--accent); }
 .credential-link span { font-size: 18px; line-height: 1; }
-.credential-id { font-size: 10px !important; line-height: 1.7 !important; color: var(--quiet) !important; overflow-wrap: anywhere; }
-.credential-id code { white-space: normal; overflow-wrap: anywhere; }
 .credential-proof { display: block; font-size: 11px; font-style: italic; line-height: 1.55; color: var(--quiet); }
 .prompt-icon { background: color-mix(in srgb, var(--accent-alt) 12%, var(--surface-raised)); color: var(--accent-alt); }
 @media (max-width: 550px) {
