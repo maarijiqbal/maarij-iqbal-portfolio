@@ -55,9 +55,9 @@ The supplied portrait, details of three completed certificates, and a one-page [
 
 ## Contact form and LinkedIn
 
-The site now has an accessible three-field **Name / Email / Message** contact form, a standard HTML POST to Formspree that displays the provider's confirmation/error page, and clear links to [LinkedIn](https://www.linkedin.com/in/maarij-iqbal-6b0426332) in the hero, contact section and footer.
+The site has an accessible three-field **Name / Email / Message** contact form. It accepts any valid sender email address and shows a confirmation pop-up after Formspree returns `ok: true`; failures display an error instead. Without JavaScript, the form uses a normal HTML POST. The hero, contact section and footer link to [LinkedIn](https://www.linkedin.com/in/maarij-iqbal-6b0426332).
 
-**Required owner action:** The endpoint `https://formspree.io/f/maejjzov` is installed as the HTML form `action`; the site uses a native browser POST with no custom AJAX handler. Find the Gmail message **"Verify new email address for Formspree"**, confirm that email, verify notifications are directed to `maarijiqbal40@gmail.com`, and submit one real test from the live website. Use [CONTACT_FORM_SETUP.md](CONTACT_FORM_SETUP.md) if notification emails do not arrive.
+**Provider configuration:** The form is connected to `https://formspree.io/f/maejjzov` and keeps `maarijiqbal40@gmail.com` as the notification recipient. The email field has no frontend domain restriction; if personal addresses are rejected, turn OFF Formspree's **Require work email** setting. Check the [Formspree dashboard](https://formspree.io/) for submitted messages and use [CONTACT_FORM_SETUP.md](CONTACT_FORM_SETUP.md) for troubleshooting.
 
 ## Future updates
 
