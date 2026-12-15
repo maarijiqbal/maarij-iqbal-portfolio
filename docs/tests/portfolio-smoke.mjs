@@ -102,6 +102,10 @@ async function checkPage(label, width, height) {
   assert.equal(await contactForm.count(), 1, "Contact form must be present");
   assert.equal(await contactForm.getAttribute("method"), "POST");
   assert.equal(await contactForm.getAttribute("action"), "https://formsubmit.co/maarijiqbal40@gmail.com");
+  assert.equal(await contactForm.locator('[name="_url"]').inputValue(), "https://maarijiqbal.github.io/maarij-iqbal-portfolio/#contact", "FormSubmit should know the official source page");
+  assert.equal(await page.locator("#contact-mailto-button").count(), 1, "Visitor must have a direct email fallback");
+  await page.locator("#contact-mailto-button").click();
+  assert.equal(await contactForm.locator("#contact-name").evaluate(el => el.validity.valueMissing), true, "Direct email fallback must require the same fields");
   for (const field of ["name", "email", "message"]) {
     assert.equal(await contactForm.locator('[name="' + field + '"]').count(), 1);
     assert.equal(await contactForm.locator('[name="' + field + '"]').getAttribute("required"), "", "Missing required field: " + field);
@@ -120,7 +124,8 @@ async function checkPage(label, width, height) {
   await contactForm.locator("#contact-email").fill("tester@example.com");
   await contactForm.locator("#contact-message").fill("Hello, I would like to discuss a software project.");
   await contactForm.locator("#contact-submit").click();
-  await page.waitForFunction(() => document.querySelector("#contact-form-status")?.textContent.includes("submitted successfully"));
+  await page.waitForFunction(() => document.querySelector("#contact-form-status")?.textContent.includes("accepted by FormSubmit"));
+  assert.match(await page.locator("#contact-form-status").innerText(), /Email delivery cannot be confirmed here/, "Acceptance must not be described as proven email delivery");
   const requests = await page.evaluate(() => window.__contactTestRequests);
   assert.equal(requests.length,1,"Exactly one AJAX request must be issued");
   assert.equal(requests[0].url, "https://formsubmit.co/ajax/maarijiqbal40@gmail.com");
@@ -140,6 +145,7 @@ async function checkPage(label, width, height) {
   await page.waitForFunction(() => document.querySelector("#contact-form-status")?.textContent.includes("awaiting activation"));
   assert.equal(await contactForm.locator("#contact-form-status").evaluate(el => el.classList.contains("is-error")),true);
   assert.equal(await contactForm.locator("#contact-submit").isEnabled(),true);
+  assert.equal(await page.locator("#contact-mailto-button").isEnabled(), true);
   // No test submits anything to the real FormSubmit service.
 
   // Fixed dark theme is intentional: it matches the selected design mockup.
