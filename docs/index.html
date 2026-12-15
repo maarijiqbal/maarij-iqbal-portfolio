@@ -59,8 +59,8 @@
   }
   </script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="portfolio.css?v=email-fix-20261215">
-  <script src="portfolio.js?v=email-fix-20261215" defer></script>
+  <link rel="stylesheet" href="portfolio.css?v=form-fallback-20261215">
+  <script src="portfolio.js?v=form-fallback-20261215" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -358,8 +358,10 @@
           <button class="contact-submit" id="contact-submit" type="submit"><span class="contact-submit-label">Send Message</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg></button>
           <p class="contact-form-status" id="contact-form-status" role="status" aria-live="polite" aria-atomic="true"></p>
           <div class="contact-delivery-fallback">
-            <span>Not receiving a confirmation?</span>
+            <span>Message not arriving?</span>
+            <button type="button" class="contact-mailto-button" id="contact-direct-submit">Try FormSubmit's direct form <span aria-hidden="true">↗</span></button>
             <button type="button" class="contact-mailto-button" id="contact-mailto-button">Open message in your email app <span aria-hidden="true">↗</span></button>
+            <small>The direct option opens FormSubmit's confirmation or activation page.</small>
           </div>
           <p class="contact-form-privacy">Form submissions are handled by FormSubmit. Email-app messages are sent only after you press Send in your email app. Please don't include confidential information.</p>
         </form>
