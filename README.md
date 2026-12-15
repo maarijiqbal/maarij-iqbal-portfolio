@@ -50,7 +50,7 @@
 
 ## ✦ Get in touch
 
-The [portfolio contact section](https://maarijiqbal.github.io/maarij-iqbal-portfolio/#contact) includes a **name, email and message** form, plus [LinkedIn](https://www.linkedin.com/in/maarij-iqbal-6b0426332) and direct email links. **Formspree** is the selected replacement backend (free tier: 50 submissions per month). The Send Message button now uses a standard browser POST to the account-issued endpoint `https://formspree.io/f/maejjzov` and displays Formspree's own result page; a separate email-app fallback remains. The recipient must confirm the Formspree email verification and perform a live test to establish inbox delivery. See the [contact setup guide](docs/CONTACT_FORM_SETUP.md); automated tests never submit real messages.
+The [portfolio contact section](https://maarijiqbal.github.io/maarij-iqbal-portfolio/#contact) includes a **name, email and message** form, plus [LinkedIn](https://www.linkedin.com/in/maarij-iqbal-6b0426332) and direct email links. **Formspree** is the selected replacement backend (free tier: 50 submissions per month). The **Send Message** button submits to `https://formspree.io/f/maejjzov` and shows an accessible **success pop-up only after Formspree confirms acceptance**. Any valid sender email domain can be used; the contact form reports service errors without claiming success. A separate email-app fallback and normal HTML POST fallback remain. See the [contact setup guide](docs/CONTACT_FORM_SETUP.md); automated tests never submit real messages.
 
 ## ✦ Featured work
 
