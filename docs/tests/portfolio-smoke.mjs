@@ -66,6 +66,12 @@ async function checkPage(label, width, height) {
   assert.equal(await page.locator('a[href="https://coursera.org/verify/PMPDWAF1VI0P"]').count(), 1, "AI For Everyone credential link missing");
   assert.equal(await page.locator('a[href="https://coursera.org/verify/9TAWSCCCEK1R"]').count(), 1, "Prompt Engineering credential link missing");
   assert.equal(await page.getByRole("heading", { name: "Linux Essentials" }).count(), 1);
+  const linuxVerify = page.locator('#certifications a[href="https://www.netacad.com/recognitions/verify/80d3bb0b-646e-43d7-825f-685e7dd27dbd"]');
+  assert.equal(await linuxVerify.count(), 1, "Official QR-encoded Cisco Linux Essentials verification link missing");
+  assert.equal(await linuxVerify.getAttribute("target"), "_blank", "Verification should open in a new tab");
+  assert.match(await page.locator("#certifications").innerText(), /Issued to Maarij Iqbal/);
+  assert.match(await page.locator("#certifications").innerText(), /80d3bb0b-646e-43d7-825f-685e7dd27dbd/);
+
   assert.equal(await page.getByRole("heading", { name: "AI For Everyone" }).count(), 1);
   assert.equal(await page.getByRole("heading", { name: "Prompt Engineering for ChatGPT" }).count(), 1);
 
