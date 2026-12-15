@@ -97,66 +97,93 @@ async function checkPage(label, width, height) {
   await page.getByRole("button", { name: /All projects/ }).click();
   assert.equal(await page.locator(".project-card:visible").count(), 4);
 
-  // Native Formspree POST: test the HTML submit event without sending an email.
+  // Contact form: accept all valid email domains; only show pop-up after
+  // Formspree confirms acceptance. No test sends any real external request.
   const contactForm = page.locator("#contact-form");
-  assert.equal(await contactForm.count(), 1, "Contact form should exist");
+  const successDialog = page.locator("#contact-success-dialog");
+  assert.equal(await contactForm.count(), 1);
   assert.equal(await contactForm.getAttribute("method"), "POST");
   assert.equal(await contactForm.getAttribute("action"), "https://formspree.io/f/maejjzov");
-  assert.equal(await contactForm.getAttribute("data-formspree-endpoint"), null,
-    "Client-side AJAX endpoint should be removed");
-  assert.equal(await page.locator("#contact-mailto-button").count(), 1,
-    "Keep the optional email-app fallback");
-  assert.equal(await page.locator("#contact-direct-submit").count(), 0,
-    "Remove old FormSubmit troubleshooting control");
-  assert.match(await page.locator("#contact-delivery-note").innerText(),
-    /confirmation or error page/i);
+  assert.equal(await contactForm.locator("#contact-email").getAttribute("type"), "email");
+  assert.equal(await contactForm.locator("#contact-email").getAttribute("pattern"), null,
+    "Do not restrict accepted sender domains");
   assert.equal(await contactForm.locator('[name="_gotcha"]').count(), 1);
   assert.equal(await contactForm.locator('[name="subject"]').inputValue(),
     "New portfolio contact message");
   for (const field of ["name", "email", "message"]) {
-    assert.equal(await contactForm.locator('[name="' + field + '"]').count(), 1);
-    assert.equal(await contactForm.locator('[name="' + field + '"]').getAttribute("required"), "",
-      "Required field missing: " + field);
+    assert.equal(await contactForm.locator('[name="' + field + '"]').getAttribute("required"), "");
   }
+  assert.equal(await successDialog.count(), 1);
+  assert.equal(await successDialog.getAttribute("aria-labelledby"), "contact-success-title");
+  assert.equal(await page.locator("#contact-success-close").count(), 1);
+  assert.equal(await page.locator("#contact-mailto-button").count(), 1);
   assert.equal(await page.locator("#contact .contact-social-linkedin").getAttribute("href"),
     "https://www.linkedin.com/in/maarij-iqbal-6b0426332");
 
-  // A blank form must not trigger submission or an external request.
+  await contactForm.locator("#contact-submit").click();
+  assert.equal(await contactForm.locator("#contact-name").evaluate(el => el.validity.valueMissing), true);
+  assert.equal(await successDialog.evaluate(el => el.open), false);
+
   await page.evaluate(() => {
-    const form = document.getElementById("contact-form");
-    window.__nativeSubmit = null;
-    form.addEventListener("submit", event => {
-      window.__nativeSubmit = {
-        alreadyPrevented: event.defaultPrevented,
-        action: form.action,
-        method: form.method,
-        data: Object.fromEntries(new FormData(form).entries())
-      };
-      event.preventDefault();
+    window.__contactRequests = [];
+    window.fetch = async (url, options) => {
+      window.__contactRequests.push({
+        url:String(url),
+        method:options.method,
+        accept:options.headers.Accept,
+        data:Object.fromEntries(options.body.entries())
+      });
+      return {ok:true,status:200,json:async()=>({ok:true,next:"/thanks"})};
+    };
+  });
+  for (const sender of ["visitor@yahoo.com", "friend@outlook.com", "recruiter@example.org", "maarijiqbal40@gmail.com"]) {
+    await contactForm.locator("#contact-name").fill("Test Sender");
+    await contactForm.locator("#contact-email").fill(sender);
+    await contactForm.locator("#contact-message").fill("Hello, this is a safe browser integration test message.");
+    await contactForm.locator("#contact-submit").click();
+    await page.waitForFunction(() => document.querySelector("#contact-success-dialog")?.open === true);
+    assert.match(await successDialog.innerText(), /Message sent successfully!/);
+    assert.equal(await contactForm.locator("#contact-name").inputValue(), "", "Reset after success");
+    assert.equal(await contactForm.locator("#contact-submit").isEnabled(), true);
+    await page.locator("#contact-success-close").click();
+    assert.equal(await successDialog.evaluate(el => el.open), false, "Close success pop-up");
+    const recorded = await page.evaluate(() => window.__contactRequests);
+    assert.equal(recorded.at(-1).url,"https://formspree.io/f/maejjzov");
+    assert.equal(recorded.at(-1).method,"POST");
+    assert.equal(recorded.at(-1).accept,"application/json");
+    assert.equal(recorded.at(-1).data.email,sender, "Form should forward any valid sender address");
+    assert.equal(recorded.at(-1).data._gotcha,"");
+  }
+  assert.equal(await page.evaluate(() => window.__contactRequests.length),4);
+
+  // The submit button should not display a successful pop-up on service error.
+  await page.evaluate(() => {
+    window.fetch = async () => ({
+      ok:false,status:422,json:async()=>({ok:false,errors:[{message:"Service rejected this message"}]})
+    });
+  });
+  await contactForm.locator("#contact-name").fill("Rejected Sender");
+  await contactForm.locator("#contact-email").fill("sender@proton.me");
+  await contactForm.locator("#contact-message").fill("This text should remain on a provider error.");
+  await contactForm.locator("#contact-submit").click();
+  await page.waitForFunction(() => document.querySelector("#contact-form-status")?.textContent.includes("Service rejected"));
+  assert.equal(await successDialog.evaluate(el => el.open), false, "No false success pop-up");
+  assert.equal(await contactForm.locator("#contact-name").inputValue(),"Rejected Sender");
+  assert.equal(await contactForm.locator("#contact-form-status")
+    .evaluate(el => el.classList.contains("is-error")),true);
+  assert.equal(await contactForm.locator("#contact-submit").isEnabled(),true);
+
+  // Even an HTTP 200 must not show success unless the provider says ok=true.
+  await page.evaluate(() => {
+    window.fetch = async () => ({
+      ok:true,status:200,json:async()=>({ok:false,error:"Submission not accepted"})
     });
   });
   await contactForm.locator("#contact-submit").click();
-  assert.equal(await page.evaluate(() => window.__nativeSubmit), null,
-    "Invalid fields must prevent submit");
+  await page.waitForFunction(() => document.querySelector("#contact-form-status")?.textContent.includes("Submission not accepted"));
+  assert.equal(await successDialog.evaluate(el => el.open),false, "Do not show success on API rejection");
 
-  await contactForm.locator("#contact-name").fill("Portfolio Test");
-  await contactForm.locator("#contact-email").fill("tester@example.com");
-  await contactForm.locator("#contact-message").fill("Hello, this is a safe browser test.");
-  await contactForm.locator("#contact-submit").click();
-  const submitted = await page.evaluate(() => window.__nativeSubmit);
-  assert.ok(submitted, "The browser's native submit event must fire");
-  assert.equal(submitted.alreadyPrevented, false,
-    "Site code must not intercept the native Formspree POST");
-  assert.equal(submitted.action, "https://formspree.io/f/maejjzov");
-  assert.equal(submitted.method.toLowerCase(), "post");
-  assert.equal(submitted.data.name, "Portfolio Test");
-  assert.equal(submitted.data.email, "tester@example.com");
-  assert.match(submitted.data.message, /safe browser test/);
-  assert.equal(submitted.data._gotcha, "");
-  assert.equal(await contactForm.locator("#contact-name").inputValue(), "Portfolio Test",
-    "Do not clear form values until the provider confirms submission");
-
-  // Test only local browser events. Never send automated submissions to Formspree.
+  // No real external messages were sent by these browser tests.
 
   // Fixed dark theme is intentional: it matches the selected design mockup.
   assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
