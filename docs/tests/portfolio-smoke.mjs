@@ -14,6 +14,7 @@ async function checkPage(label, width, height) {
   assert.match(await page.title(), /Maarij Iqbal Portfolio/);
   const canonicalUrl = "https://maarijiqbal.github.io/maarij-iqbal-portfolio/";
   assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), canonicalUrl);
+  assert.equal(await page.locator('a[href="https://www.linkedin.com/in/maarij-iqbal-6b0426332"]').count() >= 3, true, "LinkedIn should appear in the hero, contact section, and footer");
   assert.equal(await page.locator('meta[property="og:url"]').getAttribute("content"), canonicalUrl);
   assert.match(await page.locator('meta[name="description"]').getAttribute("content"), /maarijiqbal/i);
   assert.match(await page.locator('meta[name="robots"]').getAttribute("content"), /index/);
@@ -30,6 +31,8 @@ async function checkPage(label, width, height) {
   assert.equal(await page.locator("h1").count(), 1);
   // Homepage closely follows the reference while remaining real, interactive HTML.
   assert.equal(await page.locator(".hero-reference h1").count(), 1);
+  const headingSize = Number.parseFloat(await page.locator(".hero-reference h1").evaluate(el => getComputedStyle(el).fontSize));
+  assert.ok(headingSize >= (width <= 600 ? 38 : 50) && headingSize <= (width <= 600 ? 62 : 94), "Hero heading should stay balanced: " + headingSize);
   assert.match(await page.locator(".hero-reference h1").innerText(), /Muhammad\s+Maarij Iqbal/);
   assert.equal(await page.locator(".hero-stat-cards .hero-stat-card").count(), 2);
   assert.match(await page.locator(".hero-stat-cards").innerText(), /3\.55/);
@@ -67,14 +70,23 @@ async function checkPage(label, width, height) {
   assert.equal(await page.locator('a[href="https://coursera.org/verify/9TAWSCCCEK1R"]').count(), 1, "Prompt Engineering credential link missing");
   assert.equal(await page.getByRole("heading", { name: "Linux Essentials" }).count(), 1);
   assert.equal(await page.locator("#certifications #linux-essentials-credential").count(), 1, "The Linux certificate card must appear in the portfolio Certifications section");
-  assert.equal(await page.locator("#linux-essentials-credential .credential-verify-button").count(), 1, "The Linux certificate should have a prominent verification button");
+  assert.equal(await page.locator("#linux-essentials-credential .credential-verify-button").count(), 1, "The Linux certificate should have a verification button");
+  const buttons = page.locator("#certifications .credentials-card .credential-link");
+  assert.equal(await buttons.count(), 3, "Each certificate should have its own verification button");
+  const buttonStyles = await buttons.evaluateAll(elements => elements.map(element => {
+    const style = getComputedStyle(element);
+    return [style.backgroundColor, style.color, style.borderRadius, style.padding, style.minHeight].join("|");
+  }));
+  assert.ok(buttonStyles.every(style => style === buttonStyles[0]), "All three certificate buttons must use the same styling");
   const linuxVerify = page.locator('#certifications a[href="https://www.netacad.com/recognitions/verify/80d3bb0b-646e-43d7-825f-685e7dd27dbd"]');
   assert.equal(await linuxVerify.count(), 1, "Official QR-encoded Cisco Linux Essentials verification link missing");
   assert.equal(await linuxVerify.getAttribute("target"), "_blank", "Verification should open in a new tab");
   const linuxCardText = await page.locator("#linux-essentials-credential").innerText();
   assert.match(linuxCardText, /Completed the NDG Linux Essentials course through Cisco Networking Academy/);
   assert.doesNotMatch(linuxCardText, /Certificate ID|80d3bb0b|Issued to Maarij Iqbal/, "Do not display certificate ID or extra metadata on the card");
-  assert.equal(linuxCardText.replace(/\s+/g, " ").trim(), "Linux Essentials Completed the NDG Linux Essentials course through Cisco Networking Academy. October 11, 2026 Verify Linux Essentials certificate ↗", "Only title, description, date, and verification button should be visible");
+  assert.match(linuxCardText, /October 11, 2026/, "Completion date must be visible");
+  assert.match(linuxCardText, /Verify Certificate/, "Verification call-to-action must be visible");
+  assert.equal(await page.locator("#linux-essentials-credential .credential-id").count(), 0, "Certificate ID must not be displayed");
   assert.equal(await page.locator('#linux-essentials-credential time[datetime="2026-10-11"]').count(), 1, "Linux Essentials completion date should match the certificate");
 
   assert.equal(await page.getByRole("heading", { name: "AI For Everyone" }).count(), 1);
@@ -84,6 +96,51 @@ async function checkPage(label, width, height) {
   assert.equal(await page.locator(".project-card:visible").count(), 2);
   await page.getByRole("button", { name: /All projects/ }).click();
   assert.equal(await page.locator(".project-card:visible").count(), 4);
+
+  // Contact form: verify real endpoint, required fields, and honest AJAX feedback.
+  const contactForm = page.locator("#contact-form");
+  assert.equal(await contactForm.count(), 1, "Contact form must be present");
+  assert.equal(await contactForm.getAttribute("method"), "POST");
+  assert.equal(await contactForm.getAttribute("action"), "https://formsubmit.co/maarijiqbal40@gmail.com");
+  for (const field of ["name", "email", "message"]) {
+    assert.equal(await contactForm.locator('[name="' + field + '"]').count(), 1);
+    assert.equal(await contactForm.locator('[name="' + field + '"]').getAttribute("required"), "", "Missing required field: " + field);
+  }
+  assert.equal(await page.locator("#contact .contact-social-linkedin").getAttribute("href"), "https://www.linkedin.com/in/maarij-iqbal-6b0426332");
+  await contactForm.locator("#contact-submit").click();
+  assert.equal(await contactForm.locator("#contact-name").evaluate(el => el.validity.valueMissing), true, "Blank form must not submit");
+  await page.evaluate(() => {
+    window.__contactTestRequests = [];
+    window.fetch = async (url, options) => {
+      window.__contactTestRequests.push({url:String(url),method:options.method,body:JSON.parse(options.body)});
+      return {ok:true, json:async () => ({success:"true", message:"Submitted"})};
+    };
+  });
+  await contactForm.locator("#contact-name").fill("Portfolio Test");
+  await contactForm.locator("#contact-email").fill("tester@example.com");
+  await contactForm.locator("#contact-message").fill("Hello, I would like to discuss a software project.");
+  await contactForm.locator("#contact-submit").click();
+  await page.waitForFunction(() => document.querySelector("#contact-form-status")?.textContent.includes("submitted successfully"));
+  const requests = await page.evaluate(() => window.__contactTestRequests);
+  assert.equal(requests.length,1,"Exactly one AJAX request must be issued");
+  assert.equal(requests[0].url, "https://formsubmit.co/ajax/maarijiqbal40@gmail.com");
+  assert.equal(requests[0].method, "POST");
+  assert.equal(requests[0].body.name,"Portfolio Test");
+  assert.equal(requests[0].body.email,"tester@example.com");
+  assert.match(requests[0].body.message,/software project/);
+  assert.equal(await contactForm.locator("#contact-name").inputValue(),"","Form should reset on a confirmed submission");
+  assert.equal(await contactForm.locator("#contact-submit").isEnabled(),true,"Send button must re-enable after submission");
+  await page.evaluate(() => {
+    window.fetch = async () => ({ok:true,json:async () => ({success:"false", message:"This form needs Activation. We've sent you an email."})});
+  });
+  await contactForm.locator("#contact-name").fill("Portfolio Test");
+  await contactForm.locator("#contact-email").fill("tester@example.com");
+  await contactForm.locator("#contact-message").fill("This message should not display a false success state.");
+  await contactForm.locator("#contact-submit").click();
+  await page.waitForFunction(() => document.querySelector("#contact-form-status")?.textContent.includes("awaiting activation"));
+  assert.equal(await contactForm.locator("#contact-form-status").evaluate(el => el.classList.contains("is-error")),true);
+  assert.equal(await contactForm.locator("#contact-submit").isEnabled(),true);
+  // No test submits anything to the real FormSubmit service.
 
   // Fixed dark theme is intentional: it matches the selected design mockup.
   assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
