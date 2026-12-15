@@ -97,73 +97,66 @@ async function checkPage(label, width, height) {
   await page.getByRole("button", { name: /All projects/ }).click();
   assert.equal(await page.locator(".project-card:visible").count(), 4);
 
-  // Formspree integration: no external submissions during automated QA.
+  // Native Formspree POST: test the HTML submit event without sending an email.
   const contactForm = page.locator("#contact-form");
-  assert.equal(await contactForm.count(), 1);
+  assert.equal(await contactForm.count(), 1, "Contact form should exist");
+  assert.equal(await contactForm.getAttribute("method"), "POST");
   assert.equal(await contactForm.getAttribute("action"), "https://formspree.io/f/maejjzov");
-  assert.equal(await contactForm.getAttribute("data-formspree-endpoint"), "https://formspree.io/f/maejjzov");
-  assert.equal(await page.locator("#contact-mailto-button").count(), 1);
-  assert.equal(await page.locator("#contact-direct-submit").count(), 0);
+  assert.equal(await contactForm.getAttribute("data-formspree-endpoint"), null,
+    "Client-side AJAX endpoint should be removed");
+  assert.equal(await page.locator("#contact-mailto-button").count(), 1,
+    "Keep the optional email-app fallback");
+  assert.equal(await page.locator("#contact-direct-submit").count(), 0,
+    "Remove old FormSubmit troubleshooting control");
+  assert.match(await page.locator("#contact-delivery-note").innerText(),
+    /confirmation or error page/i);
   assert.equal(await contactForm.locator('[name="_gotcha"]').count(), 1);
-  assert.equal(await contactForm.locator('[name="subject"]').count(), 1);
-  assert.equal(await contactForm.locator('[name="subject"]').inputValue(), "New portfolio contact message");
+  assert.equal(await contactForm.locator('[name="subject"]').inputValue(),
+    "New portfolio contact message");
   for (const field of ["name", "email", "message"]) {
     assert.equal(await contactForm.locator('[name="' + field + '"]').count(), 1);
-    assert.equal(await contactForm.locator('[name="' + field + '"]').getAttribute("required"), "");
+    assert.equal(await contactForm.locator('[name="' + field + '"]').getAttribute("required"), "",
+      "Required field missing: " + field);
   }
   assert.equal(await page.locator("#contact .contact-social-linkedin").getAttribute("href"),
     "https://www.linkedin.com/in/maarij-iqbal-6b0426332");
-  await page.locator("#contact-mailto-button").click();
-  assert.equal(await contactForm.locator("#contact-name").evaluate(el => el.validity.valueMissing), true);
 
-  // Intercept outgoing requests. Tests must never submit to the real Formspree endpoint.
+  // A blank form must not trigger submission or an external request.
   await page.evaluate(() => {
-    window.__contactRequests = [];
-    window.fetch = async (url, options) => {
-      window.__contactRequests.push({
-        url: String(url), method: options.method,
-        accept: options.headers.Accept, data: Object.fromEntries(options.body.entries())
-      });
-      return {ok:true,status:200,json:async()=>({ok:true,next:"/thanks"})};
-    };
-  });
-  await contactForm.locator("#contact-name").fill("Portfolio Test");
-  await contactForm.locator("#contact-email").fill("tester@example.com");
-  await contactForm.locator("#contact-message").fill("Hello, I would like to discuss a software project.");
-  await contactForm.locator("#contact-submit").click();
-  await page.waitForFunction(() =>
-    document.querySelector("#contact-form-status")?.textContent.includes("accepted by the contact service")
-  );
-  assert.match(await page.locator("#contact-form-status").innerText(),
-    /Inbox delivery cannot be independently confirmed/);
-  const requests = await page.evaluate(() => window.__contactRequests);
-  assert.equal(requests.length,1);
-  assert.equal(requests[0].url,"https://formspree.io/f/maejjzov");
-  assert.equal(requests[0].method,"POST");
-  assert.equal(requests[0].accept,"application/json");
-  assert.equal(requests[0].data.name,"Portfolio Test");
-  assert.equal(requests[0].data.email,"tester@example.com");
-  assert.match(requests[0].data.message,/software project/);
-  assert.equal(requests[0].data._gotcha,"");
-  assert.equal(await contactForm.locator("#contact-name").inputValue(),"");
-
-  await page.evaluate(() => {
-    window.fetch = async () => ({
-      ok:false,status:422,json:async()=>({ok:false,errors:[{message:"Invalid input"}]})
+    const form = document.getElementById("contact-form");
+    window.__nativeSubmit = null;
+    form.addEventListener("submit", event => {
+      window.__nativeSubmit = {
+        alreadyPrevented: event.defaultPrevented,
+        action: form.action,
+        method: form.method,
+        data: Object.fromEntries(new FormData(form).entries())
+      };
+      event.preventDefault();
     });
   });
+  await contactForm.locator("#contact-submit").click();
+  assert.equal(await page.evaluate(() => window.__nativeSubmit), null,
+    "Invalid fields must prevent submit");
+
   await contactForm.locator("#contact-name").fill("Portfolio Test");
   await contactForm.locator("#contact-email").fill("tester@example.com");
-  await contactForm.locator("#contact-message").fill("Keep this text if submission fails.");
+  await contactForm.locator("#contact-message").fill("Hello, this is a safe browser test.");
   await contactForm.locator("#contact-submit").click();
-  await page.waitForFunction(() =>
-    document.querySelector("#contact-form-status")?.textContent.includes("could not accept")
-  );
-  assert.equal(await page.locator("#contact-form-status")
-    .evaluate(el => el.classList.contains("is-error")),true);
-  assert.equal(await contactForm.locator("#contact-name").inputValue(),"Portfolio Test");
-  assert.equal(await contactForm.locator("#contact-submit").isEnabled(),true);
-  // No real submissions are sent to the new provider by these tests.
+  const submitted = await page.evaluate(() => window.__nativeSubmit);
+  assert.ok(submitted, "The browser's native submit event must fire");
+  assert.equal(submitted.alreadyPrevented, false,
+    "Site code must not intercept the native Formspree POST");
+  assert.equal(submitted.action, "https://formspree.io/f/maejjzov");
+  assert.equal(submitted.method.toLowerCase(), "post");
+  assert.equal(submitted.data.name, "Portfolio Test");
+  assert.equal(submitted.data.email, "tester@example.com");
+  assert.match(submitted.data.message, /safe browser test/);
+  assert.equal(submitted.data._gotcha, "");
+  assert.equal(await contactForm.locator("#contact-name").inputValue(), "Portfolio Test",
+    "Do not clear form values until the provider confirms submission");
+
+  // Test only local browser events. Never send automated submissions to Formspree.
 
   // Fixed dark theme is intentional: it matches the selected design mockup.
   assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
