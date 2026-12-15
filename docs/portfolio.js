@@ -98,113 +98,37 @@
     trackedSections.forEach(section => observer.observe(section));
   }
 
-  // Contact form for GitHub Pages: Formspree accepts AJAX submissions once
-  // the account owner adds the issued /f/<id> endpoint to the form markup.
-  // Until then, the form opens an email draft rather than posting to a fake URL.
+  // Contact form: let the browser submit the standard HTML POST directly.
+  // This uses Formspree's native confirmation/error page and avoids custom
+  // fetch, CORS, JSON response handling, and a false on-page success state.
+  // The fallback only composes an email; the visitor must send it themselves.
   const contactForm = document.getElementById("contact-form");
   if (contactForm) {
-    const submitButton = document.getElementById("contact-submit");
-    const submitLabel = contactForm.querySelector(".contact-submit-label");
-    const status = document.getElementById("contact-form-status");
     const mailtoButton = document.getElementById("contact-mailto-button");
-    const deliveryNote = document.getElementById("contact-delivery-note");
-    const privacyNote = contactForm.querySelector(".contact-form-privacy");
-    const initialLabel = submitLabel ? submitLabel.textContent : "Send Message";
+    const status = document.getElementById("contact-form-status");
 
-    function getFormspreeEndpoint() {
-      const value = String(contactForm.dataset.formspreeEndpoint || "").trim();
-      // Only a real, dashboard-issued Formspree endpoint is accepted.
-      return /^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/.test(value) ? value : "";
-    }
+    if (mailtoButton) {
+      mailtoButton.addEventListener("click", () => {
+        if (!contactForm.reportValidity()) return;
+        const name = String(contactForm.elements.namedItem("name")?.value ?? "").trim();
+        const senderEmail = String(contactForm.elements.namedItem("email")?.value ?? "").trim();
+        const message = String(contactForm.elements.namedItem("message")?.value ?? "").trim();
+        if (!name || !senderEmail || !message) return;
 
-    function showContactStatus(message, kind = "") {
-      if (!status) return;
-      status.textContent = message;
-      status.classList.toggle("is-error", kind === "error");
-      status.classList.toggle("is-pending", kind === "pending");
-    }
+        const subject = "Portfolio inquiry from " + name;
+        const body = "From: " + name + "\nReply-to: " + senderEmail + "\n\n" + message +
+          "\n\nSent from the Maarij Iqbal portfolio.";
+        const draft = "mailto:maarijiqbal40@gmail.com?subject=" +
+          encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
 
-    function openEmailDraft() {
-      if (!contactForm.reportValidity()) return;
-      const name = String(contactForm.elements.namedItem("name")?.value ?? "").trim();
-      const senderEmail = String(contactForm.elements.namedItem("email")?.value ?? "").trim();
-      const message = String(contactForm.elements.namedItem("message")?.value ?? "").trim();
-      if (!name || !senderEmail || !message) return;
-      const subject = "Portfolio inquiry from " + name;
-      const body = "From: " + name + "\nReply-to: " + senderEmail + "\n\n" + message +
-        "\n\nSent from the Maarij Iqbal portfolio.";
-      const draft = "mailto:maarijiqbal40@gmail.com?subject=" +
-        encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-      showContactStatus("An email draft is opening. Please press Send in your email app; it has not been sent yet.", "pending");
-      window.location.href = draft;
-    }
-
-    if (mailtoButton) mailtoButton.addEventListener("click", openEmailDraft);
-    if (getFormspreeEndpoint()) {
-      contactForm.action = getFormspreeEndpoint();
-      if (deliveryNote) deliveryNote.textContent = "Prefer sending with your email app instead?";
-      const fallbackHint = contactForm.querySelector(".contact-delivery-fallback small");
-      if (fallbackHint) fallbackHint.textContent =
-        "Formspree handles Send Message above. If you choose the email-app option, press Send there.";
-      if (privacyNote) privacyNote.textContent =
-        "Contact messages are processed by Formspree. Do not include passwords or confidential information.";
-    }
-
-    contactForm.addEventListener("input", () => {
-      if (status?.textContent && (status.classList.contains("is-error") ||
-          status.classList.contains("is-pending"))) showContactStatus("");
-    });
-
-    contactForm.addEventListener("submit", async event => {
-      event.preventDefault();
-      if (!contactForm.reportValidity() || submitButton?.disabled) return;
-
-      const endpoint = getFormspreeEndpoint();
-      if (!endpoint) {
-        // No external account is linked yet. Compose an email rather than
-        // claim a message was delivered or submit to an unregistered ID.
-        openEmailDraft();
-        return;
-      }
-
-      const payload = new FormData(contactForm);
-      if (String(payload.get("_gotcha") || "").trim()) {
-        contactForm.reset();
-        return;
-      }
-
-      if (submitButton) submitButton.disabled = true;
-      if (submitLabel) submitLabel.textContent = "Sending...";
-      showContactStatus("Submitting your message...", "pending");
-
-      const controller = typeof AbortController === "function" ? new AbortController() : null;
-      const timeout = controller ? window.setTimeout(() => controller.abort(), 18000) : null;
-      try {
-        const response = await fetch(endpoint, {
-          method: "POST",
-          body: payload,
-          headers: { Accept: "application/json" },
-          ...(controller ? { signal: controller.signal } : {})
-        });
-        let result = {};
-        try { result = await response.json(); } catch { /* Preserve HTTP error status. */ }
-        if (response.ok && result.ok !== false && !result.error &&
-            !(Array.isArray(result.errors) && result.errors.length)) {
-          contactForm.reset();
-          showContactStatus("Your message was accepted by the contact service. Thank you! Inbox delivery cannot be independently confirmed.", "success");
-        } else if (response.status === 429) {
-          showContactStatus("Too many requests right now. Please try again later or use the email link.", "error");
-        } else {
-          showContactStatus("The contact service could not accept your message. Please try the email-app option instead.", "error");
+        if (status) {
+          status.textContent = "Your email app should open a draft. Press Send there to deliver it.";
+          status.classList.add("is-pending");
+          status.classList.remove("is-error");
         }
-      } catch {
-        showContactStatus("Network error: your message was not confirmed as sent. Please use the email-app option.", "error");
-      } finally {
-        if (timeout !== null) window.clearTimeout(timeout);
-        if (submitButton) submitButton.disabled = false;
-        if (submitLabel) submitLabel.textContent = initialLabel;
-      }
-    });
+        window.location.href = draft;
+      });
+    }
   }
 
   // Subtle one-time entrance transitions on scroll. Never animate portrait scale.
