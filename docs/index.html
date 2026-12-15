@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" content="#09111e">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#041116">
   <meta name="description" content="Official portfolio of Muhammad Maarij Iqbal (maarijiqbal), a software development student in Lahore. Explore Android and React projects, Python, SQL, AI skills, certificates and CV.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Maarij Iqbal Portfolio | Software Developer &amp; AI Projects">
@@ -59,8 +59,8 @@
   }
   </script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="portfolio.css">
-  <script src="portfolio.js" defer></script>
+  <link rel="stylesheet" href="portfolio.css?v=teal-20261215">
+  <script src="portfolio.js?v=teal-20261215" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -68,71 +68,70 @@
 
   <header class="topbar" id="top">
     <div class="shell nav-shell">
-      <a href="#home" class="brand" aria-label="Muhammad Maarij Iqbal, home">
-        <img class="brand-logo" src="assets/mi-monogram.svg" alt="" width="48" height="48">
-        <span class="brand-text"><strong>Maarij</strong> <span>Iqbal</span><small>Software Developer</small></span>
+      <a href="#home" class="brand" aria-label="Muhammad Maarij Iqbal — home">
+        <img class="brand-logo" src="assets/mi-monogram.svg" alt="" width="66" height="45">
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-text">Muhammad Maarij Iqbal</span>
       </a>
       <nav class="navigation" id="navigation" aria-label="Primary navigation">
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#certifications">Credentials</a>
-        <a href="#contact" class="nav-contact">Let's connect <span aria-hidden="true">↗</span></a>
+        <a href="#home" class="nav-link active" aria-current="page">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <a href="#certifications" class="nav-mobile-credential">Certificates</a>
       </nav>
-      <div class="nav-actions">
-        <button class="theme-button" id="theme-button" type="button" aria-label="Switch to light mode" title="Switch color theme">
-          <span id="theme-symbol" aria-hidden="true">☼</span>
-        </button>
-        <button class="menu-button" id="menu-button" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Open navigation menu">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
+      <a class="header-cta" href="#projects" aria-label="Explore my portfolio projects">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m8 5-7 7 7 7M16 5l7 7-7 7M14 3l-4 18"/></svg>
+        <span>My Portfolio</span>
+      </a>
+      <button class="menu-button" id="menu-button" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Open navigation menu"><span></span><span></span><span></span></button>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero shell" id="home" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <div class="eyebrow entrance"><span class="pulse-dot"></span> COMPUTER SCIENCE UNDERGRADUATE <span class="eyebrow-separator">/</span> LAHORE, PAKISTAN</div>
-        <h1 id="hero-title" class="entrance delay-1">Muhammad<br><span class="accent-text">Maarij Iqbal.</span></h1>
-        <p class="hero-role entrance delay-2">Software Developer <span>·</span> AI <span>·</span> Cybersecurity</p>
-        <p class="hero-description entrance delay-2">I build practical Android and web applications, explore meaningful AI integration, and keep sharpening my skills in Python, SQL, C++ and C. I am a BS Computer Science undergraduate at <strong>UCP Lahore</strong>.</p>
-        <div class="hero-skills entrance delay-3" aria-label="Technical skills">
-          <span>Python</span><span>SQL</span><span>Artificial Intelligence</span><span>C++</span><span>C</span>
+    <section class="hero hero-reference" id="home" aria-labelledby="hero-title">
+      <div class="hero-glow hero-glow-right" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-bottom" aria-hidden="true"></div>
+      <div class="hero-grid-dots hero-grid-dots-top" aria-hidden="true"></div>
+      <div class="hero-grid-dots hero-grid-dots-bottom" aria-hidden="true"></div>
+      <div class="hero-neon-panel" aria-hidden="true"></div>
+      <div class="shell hero-layout">
+        <div class="hero-copy">
+          <div class="hero-eyebrow"><span>WELCOME TO MY PORTFOLIO</span><i aria-hidden="true"></i></div>
+          <h1 id="hero-title">Muhammad<br><span class="accent-text">Maarij Iqbal</span></h1>
+          <p class="hero-role">Software Developer <span aria-hidden="true">•</span> AI <span aria-hidden="true">•</span> Cybersecurity</p>
+          <div class="hero-stat-cards" aria-label="Academic and portfolio highlights">
+            <div class="hero-stat-card">
+              <span class="hero-stat-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 16 21-10 21 10-21 10L3 16Z"/><path d="M12 21v12c7 8 17 8 24 0V21M43 18v16"/><path d="M43 34l-3 7h6l-3-7Z"/></svg></span>
+              <span class="hero-stat-divider" aria-hidden="true"></span>
+              <span class="hero-stat-content"><span>CGPA</span><strong>3.55<span class="stat-denom">/4.00</span></strong></span>
+            </div>
+            <div class="hero-stat-card">
+              <span class="hero-stat-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" aria-hidden="true"><path d="M24 4 4 15l20 11 20-11L24 4ZM4 25l20 11 20-11M4 35l20 10 20-10"/></svg></span>
+              <span class="hero-stat-divider" aria-hidden="true"></span>
+              <span class="hero-stat-content"><strong>4 Featured<br>Projects</strong></span>
+            </div>
+          </div>
+          <p class="hero-education"><span class="hero-education-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 18 20-12 20 12H4ZM8 42h32M4 46h40M12 20v19M21 20v19M30 20v19M39 20v19"/></svg></span><span>BS Computer Science — UCP Lahore</span></p>
+          <div class="hero-buttons">
+            <a class="button button-primary" href="#projects">View Projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            <a class="button button-secondary" href="assets/maarij-iqbal-resume.pdf" download="Muhammad_Maarij_Iqbal_Resume.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg> Download CV</a>
+          </div>
+          <div class="hero-extra-actions">
+            <a href="#certifications">View certificates <span aria-hidden="true">↗</span></a>
+            <a href="https://www.linkedin.com/in/maarij-iqbal-6b0426332" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/maarijiqbal" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
-        <div class="hero-buttons entrance delay-3">
-          <a class="button button-primary" href="#projects">View projects <span aria-hidden="true">↗</span></a>
-          <a class="button button-secondary" href="assets/maarij-iqbal-resume.pdf" download="Muhammad_Maarij_Iqbal_Resume.pdf">Download CV <span aria-hidden="true">↓</span></a>
-          <a class="button button-ghost" href="https://github.com/maarijiqbal" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="hero-bottom entrance delay-4">
-          <span class="mini-line" aria-hidden="true"></span>
-          <span>Curious by nature. Learning by building.</span>
+        <div class="hero-visual" aria-label="Portrait artwork of Muhammad Maarij Iqbal">
+          <img class="hero-portrait-scene" src="assets/hero-portrait-scene.webp" alt="Muhammad Maarij Iqbal in an orange sweater, arms crossed, against a teal design backdrop" width="640" height="660" decoding="async" fetchpriority="high">
         </div>
       </div>
-
-      <div class="hero-visual entrance delay-2" aria-label="Professional portrait of Muhammad Maarij Iqbal">
-        <div class="portrait-stage">
-          <div class="portrait-backdrop" aria-hidden="true"></div>
-          <div class="portrait-frame">
-            <img class="hero-portrait" src="assets/profile-photo.jpg?v=20261215" alt="Muhammad Maarij Iqbal, wearing an orange sweater and white collared shirt" width="384" height="384" decoding="async" fetchpriority="high">
-          </div>
-          <div class="portrait-identity">
-            <span class="portrait-name">MUHAMMAD MAARIJ IQBAL</span>
-            <span class="portrait-detail">Build · Learn · Improve</span>
-          </div>
-          <div class="portrait-status"><span class="status-indicator" aria-hidden="true"></span> OPEN TO INTERNSHIPS</div>
-          <div class="portrait-floating"><strong>3.55 / 4.00</strong><span>ACADEMIC CGPA</span></div>
-        </div>
-      </div>
+      <svg class="hero-bottom-wave" viewBox="0 0 1680 210" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="waveGrad" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#00e3cc" stop-opacity=".75"/><stop offset=".08" stop-color="#00685e" stop-opacity=".66"/><stop offset="1" stop-color="#001820" stop-opacity=".18"/></linearGradient></defs><path d="M0 110C240 60 344 210 558 168S970 13 1185 25s327 41 495-50v235H0Z" fill="url(#waveGrad)"/><path d="M0 110C240 60 344 210 558 168S970 13 1185 25s327 41 495-50" fill="none" stroke="#02e9d0" stroke-width="1.6" stroke-opacity=".67"/></svg>
     </section>
 
-    <section class="metrics shell" aria-label="My education and portfolio at a glance">
-      <div class="metric"><strong>3.55<span>/4.00</span></strong><span>CGPA<br>BS COMPUTER SCIENCE</span></div>
-      <div class="metric"><strong>04</strong><span>SHOWCASED PROJECTS<br><small>3 apps + this website</small></span></div>
-      <div class="metric"><strong>03</strong><span>COMPLETED COURSES<br><small>With certificates</small></span></div>
-      <div class="metric-end">UCP Lahore <span aria-hidden="true">✦</span></div>
-    </section>
+    
 
     <section class="section shell about" id="about" aria-labelledby="about-title">
       <div class="section-kicker"><span class="section-number">01 /</span> THE PERSON BEHIND THE CODE</div>
