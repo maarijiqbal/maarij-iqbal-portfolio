@@ -143,6 +143,9 @@
     if (getFormspreeEndpoint()) {
       contactForm.action = getFormspreeEndpoint();
       if (deliveryNote) deliveryNote.textContent = "Prefer sending with your email app instead?";
+      const fallbackHint = contactForm.querySelector(".contact-delivery-fallback small");
+      if (fallbackHint) fallbackHint.textContent =
+        "Formspree handles Send Message above. If you choose the email-app option, press Send there.";
       if (privacyNote) privacyNote.textContent =
         "Contact messages are processed by Formspree. Do not include passwords or confidential information.";
     }
